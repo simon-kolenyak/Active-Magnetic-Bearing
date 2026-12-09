@@ -1,0 +1,115 @@
+% ============================================================================
+%  Kruhova vysec - radialni tok
+%  Silokrivky jsou paprsky ze stredu, porty jsou oblouky r_1 a r_2.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{vysec_radialni}      % ve slozce: \input{obrazky/vysec_radialni}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    \def\sekPolohy{0.2,0.4,0.6,0.8}   relativni polohy silocar na portech (cisla 0..1)
+%    napr. \def\sekmeritko{1}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrZelezo      black!8                 vypln zeleza / magnetickeho obvodu
+%    obrPort        blue!18!white!80!blue   porty (plochy vstupu/vystupu toku)
+%    obrPopisPortu  blue!60!black           popisky portu
+%    obrTok         red!75!black            magneticky tok: sipky a popisky
+%    obrSilocara    obrTok!60               silocary
+%    obrPomocna     black!50                pomocne a odkazove cary
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrZelezo}{black!8}%                      vypln zeleza / magnetickeho obvodu
+\obrBarva{obrPort}{blue!18!white!80!blue}%          porty (plochy vstupu/vystupu toku)
+\obrBarva{obrPopisPortu}{blue!60!black}%            popisky portu
+\obrBarva{obrTok}{red!75!black}%                    magneticky tok: sipky a popisky
+\obrBarva{obrSilocara}{obrTok!60}%                  silocary
+\obrBarva{obrPomocna}{black!50}%                    pomocne a odkazove cary
+\edef\sekCatMinus{\the\catcode45}\catcode45=12\relax% '-' jako obycejny znak (cesky babel ho dela aktivnim)
+\providecommand{\sekmeritko}{1}%                    meritko geometrie (pismo a tloustky car se nemeni)
+\providecommand{\sekPolohy}{0.2,0.4,0.6,0.8}%       relativni polohy silocar na portech (cisla 0..1)
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm, line join=round,
+    hran/.style={line width=0.6pt},
+    pom/.style={line width=0.3pt, obrPomocna},
+    tok/.style={line width=0.9pt, -{Latex[length=2.4mm]}, color=tokbarva}]
+  \colorlet{tokbarva}{obrTok}
+  \def\sekRa{2.2}    % r1
+  \def\sekRb{4.4}    % r2
+  \def\sekPhi{60}    % uhel vysece (stupne)
+  \pgfmathsetmacro{\sekAl}{90+\sekPhi/2}   % levy okraj
+  \pgfmathsetmacro{\sekAr}{90-\sekPhi/2}   % pravy okraj
+  % --- teleso
+  \fill[obrZelezo] (\sekAr:\sekRa) arc[start angle=\sekAr, end angle=\sekAl, radius=\sekRa]
+       -- (\sekAl:\sekRb) arc[start angle=\sekAl, end angle=\sekAr, radius=\sekRb] -- cycle;
+  % porty: vnitrni a vnejsi oblouk
+  \draw[obrPort, line width=2.2pt, line cap=round] (\sekAr:\sekRa) arc[start angle=\sekAr, end angle=\sekAl, radius=\sekRa];
+  \draw[obrPort, line width=2.2pt, line cap=round] (\sekAr:\sekRb) arc[start angle=\sekAr, end angle=\sekAl, radius=\sekRb];
+  \draw[hran] (\sekAr:\sekRa) arc[start angle=\sekAr, end angle=\sekAl, radius=\sekRa]
+       -- (\sekAl:\sekRb) arc[start angle=\sekAl, end angle=\sekAr, radius=\sekRb] -- cycle;
+  % krivka silocary v parametru t = 0..90 (stupne): paprsek v uhlu Ar + p phi, polomer od r1 do r2
+  \tikzset{declare function={
+      ca(\p,\t) = \sekAr + \p*\sekPhi;
+      cr(\p,\t) = \sekRa + (\sekRb-\sekRa)*\t/90;
+      cx(\p,\t) = cr(\p,\t)*cos(ca(\p,\t));
+      cy(\p,\t) = cr(\p,\t)*sin(ca(\p,\t));
+      tx(\p,\t) = (\sekRb-\sekRa)*2/pi*cos(ca(\p,\t));   % derivace podle t (na radian)
+      ty(\p,\t) = (\sekRb-\sekRa)*2/pi*sin(ca(\p,\t));
+      tn(\p,\t) = sqrt(tx(\p,\t)^2 + ty(\p,\t)^2);
+  }}
+  % --- silocary: jeden tah od portu k portu, hrot uprostred kopiruje krivku
+  %     (hrot ze 3 bodu na krivce: zakladna, stred, spicka; boky = Bezierovy krivky
+  %      odsazene po normale; 1.9 mm x 1.4 mm nezavisle na \sekmeritko)
+  \pgfmathsetmacro{\sekHL}{0.19/\sekmeritko}
+  \pgfmathsetmacro{\sekHW}{0.07/\sekmeritko}
+  \foreach \sekp in \sekPolohy{
+    \draw[line width=0.5pt, obrSilocara] plot[domain=0:90, samples=2, variable=\s] ({cx(\sekp,\s)}, {cy(\sekp,\s)});
+    \pgfmathsetmacro{\sekdt}{\sekHL/tn(\sekp,45)*180/pi}
+    \pgfmathsetmacro{\sekta}{45+\sekdt/2}  \pgfmathsetmacro{\sektb}{45-\sekdt/2}
+    % spicka T, stred M, zakladna B a jednotkove normaly v M a B
+    \pgfmathsetmacro{\sekTx}{cx(\sekp,\sekta)}  \pgfmathsetmacro{\sekTy}{cy(\sekp,\sekta)}
+    \pgfmathsetmacro{\sekMx}{cx(\sekp,45)}      \pgfmathsetmacro{\sekMy}{cy(\sekp,45)}
+    \pgfmathsetmacro{\sekBx}{cx(\sekp,\sektb)}  \pgfmathsetmacro{\sekBy}{cy(\sekp,\sektb)}
+    \pgfmathsetmacro{\sekmn}{tn(\sekp,45)}      \pgfmathsetmacro{\sekbn}{tn(\sekp,\sektb)}
+    \pgfmathsetmacro{\sekmx}{-ty(\sekp,45)/\sekmn}     \pgfmathsetmacro{\sekmy}{tx(\sekp,45)/\sekmn}
+    \pgfmathsetmacro{\sekbx}{-ty(\sekp,\sektb)/\sekbn} \pgfmathsetmacro{\sekby}{tx(\sekp,\sektb)/\sekbn}
+    % ridici body: krivka (A) .. controls (C) .. (T) prochazi v pulce bodem Q = M +- W/2 n_M
+    \fill[obrSilocara]
+      ({\sekBx+\sekHW*\sekbx}, {\sekBy+\sekHW*\sekby})
+      .. controls ({(8*(\sekMx+0.5*\sekHW*\sekmx)-(\sekBx+\sekHW*\sekbx)-\sekTx)/6}, {(8*(\sekMy+0.5*\sekHW*\sekmy)-(\sekBy+\sekHW*\sekby)-\sekTy)/6}) ..
+      (\sekTx, \sekTy)
+      .. controls ({(8*(\sekMx-0.5*\sekHW*\sekmx)-(\sekBx-\sekHW*\sekbx)-\sekTx)/6}, {(8*(\sekMy-0.5*\sekHW*\sekmy)-(\sekBy-\sekHW*\sekby)-\sekTy)/6}) ..
+      ({\sekBx-\sekHW*\sekbx}, {\sekBy-\sekHW*\sekby}) -- cycle;
+  }
+
+  \draw[tok] (90:{\sekRa-0.95}) -- (90:{\sekRa-0.08}) node[pos=0.45, right, text=tokbarva] {$\Phi$};
+  \draw[tok] (90:{\sekRb+0.08}) -- (90:{\sekRb+1.2}) node[pos=0.6, right, text=tokbarva] {$\Phi$};
+  % popisy portu
+  \node[obrPopisPortu] at ({90+0.30*\sekPhi}:{\sekRa-0.35}) {$A_1$};
+  \node[obrPopisPortu] at ({90-0.36*\sekPhi}:{\sekRb+0.35}) {$A_2$};
+  % --- stred, konstrukcni cary, uhel
+  \draw[pom, dashed] (0,0) -- (\sekAl:\sekRa);
+  \draw[pom, dashed] (0,0) -- (\sekAr:\sekRa);
+  \draw[pom] (\sekAr:0.65) arc[start angle=\sekAr, end angle=\sekAl, radius=0.65];
+  \node at (90:0.88) {$\varphi$};
+  \fill (0,0) circle[radius=0.06];
+  % --- popisky polomeru (bez kot)
+  \node[anchor=north west, inner sep=2pt] at (\sekAr:\sekRa) {$r_1$};
+  \node[anchor=north west, inner sep=2pt] at (\sekAr:\sekRb) {$r_2$};
+\end{tikzpicture}%
+\catcode45=\sekCatMinus\relax% obnoveni puvodniho stavu '-'
+\endgroup

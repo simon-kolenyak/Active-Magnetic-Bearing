@@ -1,0 +1,15 @@
+# Pri kazdem pushi/PR overi, ze se vsechny ukazky prelozi.
+name: kontrola
+on: [push, pull_request]
+jobs:
+  preklad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended \
+            texlive-latex-extra texlive-pictures texlive-lang-czechslovak poppler-utils
+      - name: Preklad ukazek
+        run: python3 nastroje/sestav.py --kontrola

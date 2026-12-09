@@ -1,0 +1,49 @@
+% Ukazka: vsechny obrazky kategorie "Typy drazek (RMxprt)" v jedne mrizce (jako v diplomove praci).
+% Prelozte z teto slozky:  pdflatex ukazka_RMxprt.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage[margin=25mm]{geometry}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.30\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{drazka_typ1/drazka_typ1}}
+    \caption{Typ 1}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.30\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{drazka_typ2/drazka_typ2}}
+    \caption{Typ 2}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.30\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{drazka_typ3/drazka_typ3}}
+    \caption{Typ 3}
+  \end{subfigure}
+
+  \bigskip
+  \begin{subfigure}[b]{0.30\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{drazka_typ4/drazka_typ4}}
+    \caption{Typ 4}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.30\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{drazka_typ5/drazka_typ5}}
+    \caption{Typ 5}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.30\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{drazka_typ6/drazka_typ6}}
+    \caption{Typ 6}
+  \end{subfigure}
+
+  \caption{Typy drážek (RMxprt)}
+\end{figure}
+\end{document}

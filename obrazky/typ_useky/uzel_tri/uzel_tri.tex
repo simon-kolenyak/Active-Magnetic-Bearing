@@ -1,0 +1,86 @@
+% ============================================================================
+%  Reluktancni uzel tri cest
+%  Prekryv vodorovneho useku a dvou obvodovych vyseci se spolecnou spodni
+%  vetvi.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{uzel_tri}      % ve slozce: \input{obrazky/uzel_tri}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    \def\sekPolohy{0.2,0.4,0.6,0.8}   relativni polohy silocar na portech (cisla 0..1)
+%    napr. \def\sekmeritko{0.8}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrZelezo      black!8                 vypln zeleza / magnetickeho obvodu
+%    obrPort        blue!18!white!80!blue   porty (plochy vstupu/vystupu toku)
+%    obrPopisPortu  blue!60!black           popisky portu
+%    obrTok         red!75!black            magneticky tok: sipky a popisky
+%    obrSilocara    obrTok!60               silocary
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrZelezo}{black!8}%                      vypln zeleza / magnetickeho obvodu
+\obrBarva{obrPort}{blue!18!white!80!blue}%          porty (plochy vstupu/vystupu toku)
+\obrBarva{obrPopisPortu}{blue!60!black}%            popisky portu
+\obrBarva{obrTok}{red!75!black}%                    magneticky tok: sipky a popisky
+\obrBarva{obrSilocara}{obrTok!60}%                  silocary
+\edef\sekCatMinus{\the\catcode45}\catcode45=12\relax% '-' jako obycejny znak (cesky babel ho dela aktivnim)
+\providecommand{\sekmeritko}{1}%                    meritko geometrie (pismo a tloustky car se nemeni)
+\providecommand{\sekPolohy}{0.2,0.4,0.6,0.8}%       relativni polohy silocar na portech (cisla 0..1)
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm, line join=round,
+    hran/.style={line width=0.6pt},
+    port/.style={obrPort, line width=2.2pt, line cap=round},
+    silo/.style={line width=0.5pt},
+    silo/.default=0.5]
+  \colorlet{tokbarva}{obrTok}
+  \colorlet{cAB}{obrSilocara}   % a -> b (konstantni prurez)
+  \colorlet{cCA}{obrSilocara}   % c -> a (vysec vlevo)
+  \colorlet{cCB}{obrSilocara}   % c -> b (vysec vpravo)
+  \def\sekW{1.6}    % sirka vsech vetvi (stejny prurez)
+  \def\sekH{1.6}    % vnitrni polomer vyseci = vyska spodni vetve pod vodorovnym usekem
+  \pgfmathsetmacro{\sekXa}{-\sekW/2-\sekH}   % levy port a
+  \pgfmathsetmacro{\sekXb}{\sekW/2+\sekH}    % pravy port b
+  \pgfmathsetmacro{\sekRb}{\sekH+\sekW}      % vnejsi polomer vyseci
+  % --- teleso (sjednoceni vsech tri cest)
+  \fill[obrZelezo] (\sekXa,-\sekH) ++(\sekH,0) arc[start angle=0, end angle=90, radius=\sekH]
+       -- ++(0,\sekW) arc[start angle=90, end angle=0, radius=\sekRb] -- cycle;
+  \fill[obrZelezo] (\sekXb,-\sekH) ++(-\sekH,0) arc[start angle=180, end angle=90, radius=\sekH]
+       -- ++(0,\sekW) arc[start angle=90, end angle=180, radius=\sekRb] -- cycle;
+  \fill[obrZelezo] (\sekXa,0) rectangle (\sekXb,\sekW);
+  % --- porty a, b, c (pod obrysem jako u typizovanych geometrii)
+  \draw[port] (\sekXa,0) -- (\sekXa,\sekW);
+  \draw[port] (\sekXb,0) -- (\sekXb,\sekW);
+  \draw[port] (-\sekW/2,-\sekH) -- (\sekW/2,-\sekH);
+  % --- obrysy jednotlivych cest
+  \draw[hran] (\sekXa,-\sekH) ++(\sekH,0) arc[start angle=0, end angle=90, radius=\sekH]
+       -- ++(0,\sekW) arc[start angle=90, end angle=0, radius=\sekRb] -- cycle;
+  \draw[hran] (\sekXb,-\sekH) ++(-\sekH,0) arc[start angle=180, end angle=90, radius=\sekH]
+       -- ++(0,\sekW) arc[start angle=90, end angle=180, radius=\sekRb] -- cycle;
+  \draw[hran] (\sekXa,0) rectangle (\sekXb,\sekW);
+  % --- silocary (jeden tah od portu k portu, bez sipek)
+  \foreach \p in \sekPolohy{
+    \pgfmathsetmacro{\r}{\sekH+\p*\sekW}
+    \draw[silo=0.72, cCA] (\sekXa+\r,-\sekH) arc[start angle=0, end angle=90, radius=\r];
+    \draw[silo=0.72, cCB] (\sekXb-\r,-\sekH) arc[start angle=180, end angle=90, radius=\r];
+    \draw[silo=0.5, cAB] (\sekXa,\p*\sekW) -- (\sekXb,\p*\sekW);}
+  \node[obrPopisPortu, anchor=east, inner sep=3pt] at (\sekXa,\sekW/2) {$a$};
+  \node[obrPopisPortu, anchor=west, inner sep=3pt] at (\sekXb,\sekW/2) {$b$};
+  \node[obrPopisPortu, anchor=north, inner sep=3pt] at (0,-\sekH) {$c$};
+\end{tikzpicture}%
+\catcode45=\sekCatMinus\relax% obnoveni puvodniho stavu '-'
+\endgroup

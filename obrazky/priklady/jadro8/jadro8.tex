@@ -1,0 +1,132 @@
+% ============================================================================
+%  Jadro tvaru osmicky
+%  Dve civky N_1, N_2 a smyckove toky Phi_1, Phi_2, ktere se potkavaji v
+%  prostrednim sloupku.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{jadro8}      % ve slozce: \input{obrazky/jadro8}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    \def\vysfont{10}                  velikost pisma popisku [pt]
+%    napr. \def\sekmeritko{0.55}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrZelezo      black!8                 vypln zeleza / magnetickeho obvodu
+%    obrTok         red!75!black            magneticky tok: sipky a popisky
+%    obrPomocna     black!50                pomocne a odkazove cary
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrZelezo}{black!8}%                      vypln zeleza / magnetickeho obvodu
+\obrBarva{obrTok}{red!75!black}%                    magneticky tok: sipky a popisky
+\obrBarva{obrPomocna}{black!50}%                    pomocne a odkazove cary
+\edef\sekCatMinus{\the\catcode45}\catcode45=12\relax%
+\providecommand{\sekmeritko}{1}%                    meritko geometrie (pismo a tloustky car se nemeni)
+\providecommand{\vysfont}{10}%                      velikost pisma popisku [pt]
+\providecommand{\vyspismo}{\fontsize{\vysfont pt}{1.2\dimexpr\vysfont pt\relax}\selectfont}%
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko mm, y=\sekmeritko mm,
+    hran/.style={line width=0.6pt},
+    drat/.style={line width=0.8pt, line cap=round},
+    lbl/.style={font=\vyspismo, inner sep=1pt},
+    tokdraha/.style={line width=0.8pt, color=tokbarva},
+    tok/.style={line width=0.9pt, -{Latex[length=2.4mm]}, color=tokbarva},
+    proud/.style={line width=0.6pt, -{Latex[length=2mm, width=1.5mm]}},
+    hrot/.style={-{Latex[length=2mm, width=1.5mm]}},
+    hrotz/.style={{Latex[length=2mm, width=1.5mm]}-},
+    kota/.style={line width=0.4pt, {Latex[length=1.6mm]}-{Latex[length=1.6mm]}},
+    pom/.style={line width=0.3pt, obrPomocna}]
+  \colorlet{tokbarva}{obrTok}
+  % ---------- parametry [mm] ----------
+  \pgfmathsetmacro{\a}{10}      % prurez sloupku i jha
+  \pgfmathsetmacro{\wo}{30}     % strana ctvercoveho okna
+  \pgfmathsetmacro{\ho}{\wo}    % vyska okna (ctverec)
+  \pgfmathsetmacro{\nz}{6}      % pocet nakreslenych zavitu
+  \pgfmathsetmacro{\hc}{24}     % vyska vinuti
+  \pgfmathsetmacro{\sk}{2.2}    % prevyseni predniho dratu pres sloupek
+  \pgfmathsetmacro{\pr}{1.8}    % presah otocky pres hranu sloupku
+  \def\rz{\pr*\sekmeritko*0.67mm}  % zaobleni otocky (umerne presahu)
+  \pgfmathsetmacro{\dt}{1.2/\sekmeritko}  % odsazeni obou toku v prostrednim sloupku (1,2 mm na papire)
+  \pgfmathsetmacro{\rf}{3}      % zaobleni drah toku
+  % ---------- odvozene ----------
+  \pgfmathsetmacro{\W}{3*\a+2*\wo}
+  \pgfmathsetmacro{\H}{2*\a+\ho}
+  \pgfmathsetmacro{\xm}{\W/2}  \pgfmathsetmacro{\yc}{\H/2}
+  \pgfmathsetmacro{\xL}{\a/2}  \pgfmathsetmacro{\xR}{\W-\a/2}
+  \pgfmathsetmacro{\yB}{\a/2}  \pgfmathsetmacro{\yT}{\H-\a/2}
+  \pgfmathsetmacro{\yz}{\yc-\hc/2}                 % spodni zavit
+  \pgfmathsetmacro{\dz}{\hc/\nz}                   % roztec zavitu
+  \pgfmathsetmacro{\yn}{\yz+\nz*\dz}
+  % ---------- jadro ----------
+  \path[fill=obrZelezo, draw=obrCara, hran, even odd rule]
+    (0,0) rectangle (\W,\H)
+    (\a,\a) rectangle (\a+\wo,\a+\ho)
+    (\W-\a-\wo,\a) rectangle (\W-\a,\a+\ho);
+  % ---------- smyckove toky (stredni draha) ----------
+  % Phi1 vlevo po smeru hod. rucicek, Phi2 vpravo proti smeru -> v prostrednim sloupku oba dolu
+  \draw[tokdraha, rounded corners=\rf*\sekmeritko mm] (\xL,\yB) rectangle (\xm-\dt,\yT);
+  \draw[tokdraha, rounded corners=\rf*\sekmeritko mm] (\xm+\dt,\yB) rectangle (\xR,\yT);
+  \pgfmathsetmacro{\xa}{(\xL+\xm)/2}  \pgfmathsetmacro{\xb}{(\xR+\xm)/2}
+  \foreach \p/\q in {{(\xa-2,\yT)}/{(\xa+2,\yT)}, {(\xa+2,\yB)}/{(\xa-2,\yB)}, {(\xm-\dt,\yc+2)}/{(\xm-\dt,\yc-2)},
+                     {(\xb+2,\yT)}/{(\xb-2,\yT)}, {(\xb-2,\yB)}/{(\xb+2,\yB)}, {(\xm+\dt,\yc+2)}/{(\xm+\dt,\yc-2)}}{
+    \draw[tok] \p -- \q;}
+  \node[lbl, text=tokbarva] at (\a+\wo/2,\yc) {$\Phi\smash{\rlap{$_1$}}$};
+  \node[lbl, text=tokbarva] at (\W-\a-\wo/2,\yc) {$\Phi\smash{\rlap{$_2$}}$};
+  % kota l: mezi vnitrnimi rohy leveho okna
+  \draw[pom] (\a,\a+\ho) -- (\a,\H+6.2);  \draw[pom] (\a+\wo,\a+\ho) -- (\a+\wo,\H+6.2);
+  \draw[kota] (\a,\H+5) -- (\a+\wo,\H+5) node[midway, above, lbl] {$l$};
+  % ---------- civky: predni strana zavitu pres sloupek, otocky s malym zaoblenim ----------
+  % lokalne pro levy sloupek (x od 0 do a); pravy sloupek zrcadlove
+  \pgfmathsetmacro{\mf}{\sk/(\a+2*\pr)}          % sklon predniho dratu
+  \pgfmathsetmacro{\mb}{(\dz-\sk)/(\a+2*\pr)}    % sklon zadniho dratu
+  % leva civka zrcadlena svisle (vstup nahore, vystup dole), prava zrcadlena vodorovne
+  \foreach \sc/\sh/\vy/\vs/\ha/\hb in {1/0/2*\yc/-1/{}/hrot, -1/\W/0/1/hrotz/{}}{
+    \begin{scope}[shift={(\sh,\vy)}, xscale=\sc, yscale=\vs]
+      % predni draty pres sloupek
+      \pgfmathsetmacro{\dyb}{\mb*(\pr+0.5)}
+      \foreach \k in {1,...,\nz}{
+        \pgfmathsetmacro{\yk}{\yz+(\k-1)*\dz}
+        \draw[drat] (0,\yk+\mf*\pr) -- (\a,\yk+\sk-\mf*\pr);}
+      % otocky vpravo: orez na hranu sloupku, zadni cast zmizi za zelezem
+      \begin{scope}
+        \clip (\a,\yz-20) rectangle (\a+20,\yn+20);
+        \foreach \k in {1,...,\nz}{
+          \pgfmathsetmacro{\yk}{\yz+(\k-1)*\dz}
+          \draw[drat, rounded corners=\rz] (\a,\yk+\sk-\mf*\pr) -- (\a+\pr,\yk+\sk) -- (\a-0.5,\yk+\sk+\dyb);}
+      \end{scope}
+      % otocky vlevo a privody: orez na hranu sloupku
+      \begin{scope}
+        \clip (-40,\yz-20) rectangle (0,\yn+20);
+        \foreach \k in {1,...,\nz}{
+          \pgfmathsetmacro{\yk}{\yz+(\k-1)*\dz}
+          \ifnum\k<\nz
+            \draw[drat, rounded corners=\rz] (0.5,\yk+\dz-\dyb) -- (-\pr,\yk+\dz) -- (0,\yk+\dz+\mf*\pr);
+          \fi}
+        \draw[drat, rounded corners=\rz, \ha] (-12.6,\yz) -- (-\pr,\yz) -- (0,\yz+\mf*\pr);
+        \draw[drat, rounded corners=\rz, \hb] (0.5,\yn-\dyb) -- (-\pr,\yn) -- (-12.6,\yn);
+      \end{scope}
+    \end{scope}}
+  % smer proudu (vpredu zleva doprava -> tok ve vnejsich sloupcich nahoru)
+  \draw[proud] (-12,\yn) -- (-5,\yn);
+  \node[lbl, anchor=south] at (-9,\yn+1.6) {$i_1$};
+  \node[lbl, anchor=east] at (-3,\yc) {$N_1$};
+  \draw[proud] (\W+12,\yn) -- (\W+5,\yn);
+  \node[lbl, anchor=south] at (\W+9,\yn+1.6) {$i_2$};
+  \node[lbl, anchor=west] at (\W+3,\yc) {$N_2$};
+\end{tikzpicture}%
+\catcode45=\sekCatMinus\relax%
+\endgroup

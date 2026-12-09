@@ -1,0 +1,171 @@
+% ============================================================================
+%  Reluktancni sit AML
+%  Topologie reluktancni site dvanactipoloveho loziska s podbarvenim fazi.
+%  Velikost pisma se nastavuje zvlast (\vysfont); pomer \vysfont/\sekmeritko
+%  drzte zhruba do 16, jinak se popisky nevejdou do zubu.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{aml_sit}      % ve slozce: \input{obrazky/aml_sit}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{0.62}             meritko geometrie (pismo a tloustky car se nemeni)
+%    \def\vysfont{10}                  velikost pisma popisku [pt]
+%    \def\podbarveni{100}              sytost podbarveni useku [%]
+%    napr. \def\sekmeritko{0.5}\def\vysfont{8}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrPozadi      white                   pozadi: drazky, vyrezy, vypln soucastek
+%    obrObrys       black!60                obrysy useku
+%    obrUsek3       {HTML}{E8A0B8}          usek 3 (uzel Y) / faze A
+%    obrUsek4       {HTML}{83CAB3}          usek 4 (most) / faze B
+%    obrUsek5       {HTML}{B9B4ED}          usek 5 (uzel R) / faze C
+%    obrFazeA       {HTML}{D4537E}          popisky faze A
+%    obrFazeB       {HTML}{1D9E75}          popisky faze B
+%    obrFazeC       {HTML}{7F77DD}          popisky faze C
+%    obrTok         red!75!black            magneticky tok: sipky a popisky
+%    obrPsi         blue!80!black           sprazeny tok psi
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrPozadi}{white}%                        pozadi: drazky, vyrezy, vypln soucastek
+\obrBarva{obrObrys}{black!60}%                      obrysy useku
+\obrBarvaHTML{obrUsek3}{E8A0B8}%                    usek 3 (uzel Y) / faze A
+\obrBarvaHTML{obrUsek4}{83CAB3}%                    usek 4 (most) / faze B
+\obrBarvaHTML{obrUsek5}{B9B4ED}%                    usek 5 (uzel R) / faze C
+\obrBarvaHTML{obrFazeA}{D4537E}%                    popisky faze A
+\obrBarvaHTML{obrFazeB}{1D9E75}%                    popisky faze B
+\obrBarvaHTML{obrFazeC}{7F77DD}%                    popisky faze C
+\obrBarva{obrTok}{red!75!black}%                    magneticky tok: sipky a popisky
+\obrBarva{obrPsi}{blue!80!black}%                   sprazeny tok psi
+\edef\sekCatMinus{\the\catcode45}\catcode45=12\relax%
+\providecommand{\sekmeritko}{0.62}%                 meritko geometrie (pismo a tloustky car se nemeni)
+\providecommand{\vysfont}{10}%                      velikost pisma popisku [pt]
+\providecommand{\vyspismo}{\fontsize{\vysfont pt}{1.2\dimexpr\vysfont pt\relax}\selectfont}%
+\providecommand{\podbarveni}{100}%                  sytost podbarveni useku [%]
+\colorlet{obrys}{obrObrys}\colorlet{obrysS}{obrObrys}%
+\colorlet{fazeA}{obrFazeA!30!black}\colorlet{fazeB}{obrFazeB!30!black}\colorlet{fazeC}{obrFazeC!30!black}%   popisky fazi: vyrazne ztmavene a tucne, at nesplyvaji s podkladem
+\colorlet{tokbarva}{obrTok}%
+\pgfmathsetmacro{\vk}{\vysfont/10}%   vsechny absolutni rozmery (soucastky, cary, sipky) rostou s pismem
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko mm, y=\sekmeritko mm, line join=round,
+    lbl/.style={font=\vyspismo, inner sep=\vk*0.8pt},
+    drat/.style={line width=\vk*0.5pt},
+    rel/.style={line width=\vk*0.5pt, fill=obrPozadi},
+    smycka/.style={line width=\vk*0.6pt, color=tokbarva},
+    hrot/.style={-{Latex[length=\vk*1.9mm, width=\vk*1.4mm]}}]
+  % ---------- geometrie [jednotky] (jen reluktancni sit, bez loziska) ----------
+  \pgfmathsetmacro{\rY}{111}    % obvod site ve jhu statoru
+  \pgfmathsetmacro{\rJ}{44}     % obvod site v rotoru
+  \pgfmathsetmacro{\rF}{94.5}     % zdroj F_k
+  \pgfmathsetmacro{\rP}{84}     % reluktance zubu R_P
+  \pgfmathsetmacro{\rA}{64}     % reluktance mezery R_Ak
+  % ---------- rozmery na papire [mm] -> jednotky ----------
+  \pgfmathsetmacro{\mm}{\vk/\sekmeritko}   % absolutni mm, umerne velikosti pisma
+  \pgfmathsetmacro{\rl}{6*\mm}     \pgfmathsetmacro{\rw}{2.4*\mm}    % reluktance
+  \pgfmathsetmacro{\zr}{2.1*\mm}   \pgfmathsetmacro{\zp}{0.95*\mm}  \pgfmathsetmacro{\zs}{0.65*\mm}  % zdroj
+  \pgfmathsetmacro{\pw}{\rw/2+1.0*\mm}     % sipka psi od osy vetve
+  \pgfmathsetmacro{\dl}{3.4*\mm}           % smycky: odsazeni od vodicu (za soucastkami i sipkou psi)
+  \pgfmathsetmacro{\lo}{\dl+0.6*\mm}       % popisky: hned za smyckou
+  \pgfmathsetmacro{\dM}{5}                 % F_M a R_Y v useku se zdrojem na c -+ 5 deg: deli usek jha 30 deg na tretiny
+  % ---------- svetly obrys loziska: useky (pary polu) jen naznacene ----------
+  \pgfmathsetmacro{\Rso}{129} \pgfmathsetmacro{\Ryi}{100} \pgfmathsetmacro{\Rbo}{75}
+  \pgfmathsetmacro{\Rro}{53}  \pgfmathsetmacro{\Rin}{24}  \pgfmathsetmacro{\wz}{21*\mm}   % zub obsahuje vetev, smycky i popisky
+  \pgfmathsetmacro{\ay}{asin(\wz/2/\Ryi)}  \pgfmathsetmacro{\ab}{asin(\wz/2/\Rbo)}
+  \def\statorobrys{(0,0) circle[radius=\Rso]
+    (15+\ay:\Ryi) \foreach \i in {0,...,11}{ {[rotate=-30*\i]
+      -- (15+\ab:\Rbo) arc[start angle=15+\ab, end angle=15-\ab, radius=\Rbo] -- (15-\ay:\Ryi)
+      arc[start angle=15-\ay, end angle=-15+\ay, radius=\Ryi]} } -- cycle}%
+  \def\rotorobrys{(0,0) circle[radius=\Rro] (0,0) circle[radius=\Rin]}%
+  \foreach \c/\f in {0/obrUsek3, 60/obrUsek5, 120/obrUsek4, 180/obrUsek3, 240/obrUsek5, 300/obrUsek4}{
+    \begin{scope}
+      \clip (0,0) -- (\c-30:\Rso+1) arc[start angle=\c-30, end angle=\c+30, radius=\Rso+1] -- cycle;
+      \path[fill=\f!\podbarveni!obrPozadi, even odd rule] \statorobrys;
+      \path[fill=\f!\podbarveni!obrPozadi, even odd rule] \rotorobrys;
+    \end{scope}
+}
+  \path[draw=obrysS, line width=\vk*0.57pt, even odd rule] \statorobrys;
+  \path[draw=obrysS, line width=\vk*0.57pt] \rotorobrys;
+  \foreach \a in {30,90,...,330}{
+    \draw[obrysS, line width=\vk*0.57pt, line cap=butt] (\a:\Ryi) -- (\a:\Rso)  (\a:\Rin) -- (\a:\Rro);}
+  % ---------- ridici kanaly (Tab. 3.2): popisek u kazdeho useku v okrajove barve useku ----------
+  \foreach \c/\k/\fc in {0/A_1/obrFazeA, 60/C_2/obrFazeC, 120/B_1/obrFazeB, 180/A_2/obrFazeA, 240/C_1/obrFazeC, 300/B_2/obrFazeB}{
+    \node[lbl, anchor=\c+180, text=\fc] at (\c:\Rso+1.2*\mm) {$\k$};}
+  % ---------- smyckove toky Phi_1..Phi_12: kopiruji celou smycku site ----------
+  \pgfmathsetmacro{\ro}{\rY-\dl}  \pgfmathsetmacro{\ri}{\rJ+\dl}
+  \pgfmathsetmacro{\go}{asin(\dl/\ro)}  \pgfmathsetmacro{\gi}{asin(\dl/\ri)}
+  \pgfmathsetmacro{\rm}{(\ro*cos(\go)+\ri*cos(\gi))/2}
+  \pgfmathsetmacro{\dh}{0.95*\mm}
+  \foreach \i in {1,...,12}{
+    \pgfmathsetmacro{\ta}{15-30*(\i-1)}  \pgfmathsetmacro{\tb}{\ta-30}  \pgfmathsetmacro{\tc}{\ta-15}
+    \draw[smycka, rounded corners=\vk*1.5mm] (\ta-\go:\ro) arc[start angle=\ta-\go, end angle=\tb+\go, radius=\ro]
+      -- (\tb+\gi:\ri) arc[start angle=\tb+\gi, end angle=\ta-\gi, radius=\ri] -- cycle;
+    \draw[smycka, hrot] ($(\tb:\rm+\dh)+(\tb+90:\dl)$) -- ($(\tb:\rm-\dh)+(\tb+90:\dl)$);
+    \draw[smycka, hrot] ($(\ta:\rm-\dh)+(\ta-90:\dl)$) -- ($(\ta:\rm+\dh)+(\ta-90:\dl)$);
+    \node[lbl, text=tokbarva] at (\tc:{(\Rbo+\Ryi)/2+3}) {$\Phi_{\i}$};}
+  % smycka Phi_13: tesne uvnitr obvodu rotoru
+  \pgfmathsetmacro{\rFi}{\rJ-\dl}
+  \pgfmathsetmacro{\dhf}{0.95*\mm/\rFi*180/pi}
+  \draw[smycka] (0,0) circle[radius=\rFi];
+  \foreach \a in {0,60,...,300}{\draw[smycka, hrot] (\a+\dhf:\rFi) arc[start angle=\a+\dhf, end angle=\a-\dhf, radius=\rFi];}
+  \node[lbl, text=tokbarva] at (225:{0.3*\rJ}) {$\Phi_{13}$};
+  % osy
+  \draw[line width=\vk*0.6pt, hrot] (0,0) -- (0,0.35*\rJ) node[lbl, anchor=west] {$y$};
+  \draw[line width=\vk*0.6pt, hrot] (0,0) -- (0.35*\rJ,0) node[lbl, anchor=south] {$x$};
+  % ---------- obvod site: jho statoru a rotor ----------
+  \draw[drat] (0,0) circle[radius=\rY];
+  \draw[drat] (0,0) circle[radius=\rJ];
+  % ---------- vetve zubu: F_k -- R_P -- R_Ak ----------
+  % \sm: smer MMN zdroje (1 = od rotoru ke jhu), barva podle faze
+  \foreach \i/\ph/\sm/\fc in {1/{\mathbf{A}_{-}}/-1/fazeA, 2/{\mathbf{A}_{+}}/1/fazeA, 3/{\mathbf{B}_{+}}/1/fazeB, 4/{\mathbf{B}_{-}}/-1/fazeB,
+                          5/{\mathbf{C}_{-}}/-1/fazeC, 6/{\mathbf{C}_{+}}/1/fazeC, 7/{\mathbf{A}_{+}}/1/fazeA, 8/{\mathbf{A}_{-}}/-1/fazeA,
+                          9/{\mathbf{B}_{-}}/-1/fazeB, 10/{\mathbf{B}_{+}}/1/fazeB, 11/{\mathbf{C}_{+}}/1/fazeC, 12/{\mathbf{C}_{-}}/-1/fazeC}{
+    \pgfmathsetmacro{\t}{15-30*(\i-1)}
+    \pgfmathsetmacro{\tcw}{\t-90}  \pgfmathsetmacro{\tccw}{\t+90}
+    \draw[drat] (\t:\rY) -- (\t:\rJ);
+    \foreach \r in {\rP,\rA}{
+      \path[rel, draw, shift={(\t:\r)}, rotate=\t] (-\rl/2,-\rw/2) rectangle (\rl/2,\rw/2);}
+    \node[lbl, anchor=\tccw] at ($(\t:\rP)+(\tcw:\lo)$) {$\mathcal{R}_\mathrm{P}$};
+    \node[lbl, anchor=\tccw] at ($(\t:\rA+3)+(\tcw:\lo)$) {$\mathcal{R}_{\mathrm{A}\i}$};
+    % zdroj MMN: kolecko s +/- (+ na strane, kam zdroj tlaci tok)
+    \begin{scope}[shift={(\t:\rF)}, rotate=\t]
+      \filldraw[fill=obrPozadi, draw=obrCara, line width=\vk*0.8pt] (0,0) circle[radius=\zr];
+      \draw[line width=\vk*0.75pt] (\sm*\zp-\zs,0) -- (\sm*\zp+\zs,0) (\sm*\zp,-\zs) -- (\sm*\zp,\zs) (-\sm*\zp,-\zs) -- (-\sm*\zp,\zs);
+    \end{scope}
+    \node[lbl, anchor=\tcw] at ($(\t:\rF)+(\tccw:\lo)$) {$\mathcal{F}_{\i}$};
+    % tok zubem psi_k: sipka podel R_Ak a R_P (od rotoru ke jhu)
+    \draw[obrPsi, line width=\vk*0.7pt, hrot] ($(\t:\rA-\rl/2)+(\tccw:\pw)$) -- ($(\t:\rP+\rl/2)+(\tccw:\pw)$);
+    \node[lbl, text=obrPsi, anchor=\tcw] at ($(\t:\rA-\rl/2-1)+(\tccw:\lo)$) {$\psi_{\i}$};
+    % uzly
+    \fill (\t:\rY) circle[radius=\vk*0.75mm];  \fill (\t:\rJ) circle[radius=\vk*0.75mm];
+}
+  % ---------- jho statoru: R_Y a zdroje F_M (+ = smer MMN); rotor: R_J ----------
+  \foreach \c/\m in {0/1, 30/0, 60/-1, 90/0, 120/1, 150/0, 180/-1, 210/0, 240/1, 270/0, 300/-1, 330/0}{
+    \pgfmathsetmacro{\aY}{ifthenelse(\m==0,\c,\c+\dM)}
+    \path[rel, draw, shift={(\aY:\rY)}, rotate=\aY+90] (-\rl/2,-\rw/2) rectangle (\rl/2,\rw/2);
+    \node[lbl, anchor=\aY+180] at (\aY:\rY+\rw/2+0.6*\mm) {$\mathcal{R}_\mathrm{Y}$};
+    \ifnum\m=0\else
+      \pgfmathsetmacro{\aM}{\c-\dM}
+      \begin{scope}[shift={(\aM:\rY)}, rotate=\aM+90]
+        \filldraw[fill=obrPozadi, draw=obrCara, line width=\vk*0.8pt] (0,0) circle[radius=\zr];
+        \draw[line width=\vk*0.75pt] (\m*\zp-\zs,0) -- (\m*\zp+\zs,0) (\m*\zp,-\zs) -- (\m*\zp,\zs) (-\m*\zp,-\zs) -- (-\m*\zp,\zs);
+      \end{scope}
+      \node[lbl, anchor=\aM+180] at (\aM:\rY+\zr+0.6*\mm) {$\mathcal{F}_\mathrm{M}$};
+    \fi
+    \path[rel, draw, shift={(\c:\rJ)}, rotate=\c+90] (-\rl/2,-\rw/2) rectangle (\rl/2,\rw/2);
+    \node[lbl, anchor=\c] at (\c:\rJ-\dl-1.3*\mm) {$\mathcal{R}_\mathrm{J}$};}
+\end{tikzpicture}%
+\catcode45=\sekCatMinus\relax%
+\endgroup

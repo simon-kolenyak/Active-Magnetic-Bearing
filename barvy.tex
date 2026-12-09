@@ -1,0 +1,59 @@
+% ============================================================================
+%  Globalni paleta pro vsechny obrazky ze sbirky
+%  Pouziti: zkopirujte do preambule (za \usepackage{tikz}) radky, ktere chcete
+%  zmenit, nebo cely soubor nactete:  \input{barvy}
+%  Obrazky barvy jen "nabizeji" -- co nadefinujete vy, ma vzdy prednost.
+%  Poradi je dulezite: obrSilocara se odvozuje z obrTok.
+% ============================================================================
+
+% --- Spolecne barvy
+\colorlet{obrCara}{black}                   % hlavni cary a text
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, aml_sit, lozisko_vysec, vysec_rotor, vysec_stator, jadro8
+\colorlet{obrZelezo}{black!8}               % vypln zeleza / magnetickeho obvodu
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, vysec_rotor, vysec_stator, jadro8
+\colorlet{obrPort}{blue!18!white!80!blue}   % porty (plochy vstupu/vystupu toku)
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri
+\colorlet{obrPopisPortu}{blue!60!black}     % popisky portu
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri
+\colorlet{obrTok}{red!75!black}             % magneticky tok: sipky a popisky
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, aml_sit, jadro8
+\colorlet{obrSilocara}{obrTok!60}           % silocary
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri
+\colorlet{obrPomocna}{black!50}             % pomocne a odkazove cary
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, vysec_rotor, vysec_stator, jadro8
+\colorlet{obrPozadi}{white}                 % pozadi: drazky, vyrezy, vypln soucastek
+                                            %   pouziva: drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, aml_sit, vysec_rotor, vysec_stator
+
+% --- Lozisko (useky reluktancni site, faze)
+\colorlet{obrObrys}{black!60}               % obrysy useku
+                                            %   pouziva: aml_sit, lozisko_vysec
+\definecolor{obrUsek3}{HTML}{E8A0B8}        % usek 3 (uzel Y) / faze A
+                                            %   pouziva: aml_sit, lozisko_vysec
+\definecolor{obrUsek4}{HTML}{83CAB3}        % usek 4 (most) / faze B
+                                            %   pouziva: aml_sit, lozisko_vysec
+\definecolor{obrUsek5}{HTML}{B9B4ED}        % usek 5 (uzel R) / faze C
+                                            %   pouziva: aml_sit, lozisko_vysec
+\definecolor{obrFazeA}{HTML}{D4537E}        % popisky faze A
+                                            %   pouziva: aml_sit
+\definecolor{obrFazeB}{HTML}{1D9E75}        % popisky faze B
+                                            %   pouziva: aml_sit
+\definecolor{obrFazeC}{HTML}{7F77DD}        % popisky faze C
+                                            %   pouziva: aml_sit
+\colorlet{obrPsi}{blue!80!black}            % sprazeny tok psi
+                                            %   pouziva: aml_sit
+\definecolor{obrStator}{HTML}{EBEAE7}       % stator (mimo useky)
+                                            %   pouziva: lozisko_vysec
+\definecolor{obrRotor}{HTML}{C9D0DC}        % rotor (mimo useky)
+                                            %   pouziva: lozisko_vysec
+\definecolor{obrHridel}{HTML}{F8F7F6}       % hridel
+                                            %   pouziva: lozisko_vysec
+\definecolor{obrUsek1a}{HTML}{F8CD8E}       % usek 1a
+                                            %   pouziva: lozisko_vysec
+\definecolor{obrUsek1b}{HTML}{E1B67D}       % usek 1b
+                                            %   pouziva: lozisko_vysec
+\definecolor{obrUsek2}{HTML}{91BFED}        % usek 2 (zub)
+                                            %   pouziva: lozisko_vysec
+\definecolor{obrUsek6}{HTML}{EAA48D}        % usek 6
+                                            %   pouziva: lozisko_vysec
+\definecolor{obrMezera}{HTML}{D3D1CB}       % vzduchova mezera
+                                            %   pouziva: lozisko_vysec

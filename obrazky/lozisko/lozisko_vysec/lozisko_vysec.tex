@@ -1,0 +1,198 @@
+% ============================================================================
+%  Vysec loziska s useky site
+%  Vysec se ctyrmi hornimi zuby rozdelena na useky 1a az 6 a vzduchovou
+%  mezeru delta.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{lozisko_vysec}      % ve slozce: \input{obrazky/lozisko_vysec}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{0.88}             meritko geometrie (pismo a tloustky car se nemeni)
+%    \def\vysfont{10}                  velikost pisma popisku [pt]
+%    napr. \def\sekmeritko{0.8}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrObrys       black!60                obrysy useku
+%    obrStator      {HTML}{EBEAE7}          stator (mimo useky)
+%    obrRotor       {HTML}{C9D0DC}          rotor (mimo useky)
+%    obrHridel      {HTML}{F8F7F6}          hridel
+%    obrUsek1a      {HTML}{F8CD8E}          usek 1a
+%    obrUsek1b      {HTML}{E1B67D}          usek 1b
+%    obrUsek2       {HTML}{91BFED}          usek 2 (zub)
+%    obrUsek3       {HTML}{E8A0B8}          usek 3 (uzel Y) / faze A
+%    obrUsek4       {HTML}{83CAB3}          usek 4 (most) / faze B
+%    obrUsek5       {HTML}{B9B4ED}          usek 5 (uzel R) / faze C
+%    obrUsek6       {HTML}{EAA48D}          usek 6
+%    obrMezera      {HTML}{D3D1CB}          vzduchova mezera
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrObrys}{black!60}%                      obrysy useku
+\obrBarvaHTML{obrStator}{EBEAE7}%                   stator (mimo useky)
+\obrBarvaHTML{obrRotor}{C9D0DC}%                    rotor (mimo useky)
+\obrBarvaHTML{obrHridel}{F8F7F6}%                   hridel
+\obrBarvaHTML{obrUsek1a}{F8CD8E}%                   usek 1a
+\obrBarvaHTML{obrUsek1b}{E1B67D}%                   usek 1b
+\obrBarvaHTML{obrUsek2}{91BFED}%                    usek 2 (zub)
+\obrBarvaHTML{obrUsek3}{E8A0B8}%                    usek 3 (uzel Y) / faze A
+\obrBarvaHTML{obrUsek4}{83CAB3}%                    usek 4 (most) / faze B
+\obrBarvaHTML{obrUsek5}{B9B4ED}%                    usek 5 (uzel R) / faze C
+\obrBarvaHTML{obrUsek6}{EAA48D}%                    usek 6
+\obrBarvaHTML{obrMezera}{D3D1CB}%                   vzduchova mezera
+\edef\sekCatMinus{\the\catcode45}\catcode45=12\relax%
+\providecommand{\sekmeritko}{0.88}%                 meritko geometrie (pismo a tloustky car se nemeni)
+\providecommand{\vysfont}{10}%                      velikost pisma popisku [pt]
+\providecommand{\vyspismo}{\fontsize{\vysfont pt}{1.2\dimexpr\vysfont pt\relax}\selectfont}%
+\colorlet{obrys}{obrObrys}%
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko mm, y=\sekmeritko mm,
+    vyslbl/.style={font=\vyspismo, inner sep=1pt},
+    vysodk/.style={line width=0.43pt},
+    vysobrys/.style={line width=0.57pt, draw=obrys, line join=round},
+    vysosa/.style={line width=0.4pt, black!80}]
+  % ---------- parametry [mm] ----------
+  \pgfmathsetmacro{\Qd}{12}            % pocet drazek
+  \pgfmathsetmacro{\Rrot}{39.3}        % polomer rotoru (Dr/2)
+  \pgfmathsetmacro{\gap}{1}            % vzduchova mezera g0
+  \pgfmathsetmacro{\Rin}{27}           % vnitrni polomer rotoru Rr_in
+  \pgfmathsetmacro{\Bsz}{4.6}          % Bs0
+  \pgfmathsetmacro{\Bsj}{7}            % Bs1
+  \pgfmathsetmacro{\Bsd}{14}           % Bs2
+  \pgfmathsetmacro{\Hsz}{1}            % Hs0
+  \pgfmathsetmacro{\Hsj}{1}            % Hs1
+  \pgfmathsetmacro{\Hsd}{12}           % Hs2
+  \pgfmathsetmacro{\Rsd}{5}            % Rs
+  \pgfmathsetmacro{\hjh}{14}           % hj
+  % ---------- odvozene ----------
+  \pgfmathsetmacro{\bet}{180/\Qd}
+  \pgfmathsetmacro{\Rbor}{\Rrot+\gap}                       % Ri
+  \pgfmathsetmacro{\Rso}{\Rbor+\Hsz+\Hsj+\Hsd+2*\Rsd+\hjh}   % vnejsi polomer statoru
+  \pgfmathsetmacro{\yPz}{sqrt(\Rbor*\Rbor-\Bsz*\Bsz/4)}      % P0
+  \pgfmathsetmacro{\yPj}{\yPz+\Hsz}                          % P1
+  \pgfmathsetmacro{\yPd}{\yPj+\Hsj}                          % P2
+  \pgfmathsetmacro{\yPt}{\yPd+\Hsd}                          % P3 = Sd
+  \pgfmathsetmacro{\ybt}{\yPt+\Rsd}                          % dno drazky
+  \pgfmathsetmacro{\ynt}{\ybt+\hjh}                          % dno vnejsiho vyrezu
+  \pgfmathsetmacro{\xce}{\Bsd/2-\Rsd}                        % xc
+  \pgfmathsetmacro{\aPz}{atan2(\Bsz/2,\yPz)}  \pgfmathsetmacro{\rPz}{\Rbor}
+  \pgfmathsetmacro{\aPj}{atan2(\Bsz/2,\yPj)}  \pgfmathsetmacro{\rPj}{veclen(\Bsz/2,\yPj)}
+  \pgfmathsetmacro{\aPd}{atan2(\Bsj/2,\yPd)}  \pgfmathsetmacro{\rPd}{veclen(\Bsj/2,\yPd)}
+  \pgfmathsetmacro{\aSd}{atan2(\xce,\yPt)}    \pgfmathsetmacro{\rSd}{veclen(\xce,\yPt)}
+  \pgfmathsetmacro{\yEp}{\Bsd/2*sin(\bet)+\yPt*cos(\bet)}    % y'_P3 (rovina E)
+  \pgfmathsetmacro{\dSj}{\xce/sin(\bet)}                     % |S_j|
+  \pgfmathsetmacro{\rjh}{\ybt-\xce/tan(\bet)+\hjh}           % r_j + h_j
+  \pgfmathsetmacro{\phs}{2*asin(\Bsz/(2*\Rbor))}             % phi_s
+  \pgfmathsetmacro{\pht}{2*\bet-\phs}                        % phi_t
+  \pgfmathsetmacro{\rYn}{\dSj+\rjh-\hjh/2}                    % uzel Y v polovine vysky jha
+  \pgfmathsetmacro{\rRn}{(\Rrot+\Rin)/2}                       % uzel R v polovine hloubky rotoru
+  % prusecik zaobleni vyrezu (stred (-xc, yn+Rs)) s kruznici Rso
+  \pgfmathsetmacro{\ycn}{\ynt+\Rsd}
+  \pgfmathsetmacro{\nTL}{180+atan2(\xce,\ycn)-asin((\Rso*\Rso-\xce*\xce-\ycn*\ycn-\Rsd*\Rsd)/(2*\Rsd*veclen(\xce,\ycn)))}
+  \pgfmathsetmacro{\nPs}{atan2(\xce-\Rsd*cos(\nTL),\ycn+\Rsd*sin(\nTL))}   % uhlova polosirka vyrezu na Rso
+  % ---------- orez na vysec ----------
+  \begin{scope}
+  \clip (0,0) -- (90-4*\bet:\Rso+5) arc[start angle=90-4*\bet, end angle=90+4*\bet, radius=\Rso+5] -- cycle;
+  % --- obrysy jako makra (stejna geometrie pro vypln i pro jeden spolecny tah) ---
+  \def\vysStatorObrys{(90+\nPs:\Rso)
+    \foreach \j in {0,...,11}{ {[rotate=-2*\bet*\j]
+      -- (90+\nPs:\Rso) arc[start angle=\nTL, end angle=270, radius=\Rsd]
+      -- (\xce,\ynt) arc[start angle=270, end angle=540-\nTL, radius=\Rsd]
+      arc[start angle=90-\nPs, end angle=90-2*\bet+\nPs, radius=\Rso]} } -- cycle
+    (90+\aPz:\Rbor)
+    \foreach \j in {0,...,11}{ {[rotate=-2*\bet*\j]
+      -- (-\Bsz/2,\yPz) -- (-\Bsz/2,\yPj) -- (-\Bsj/2,\yPd) -- (-\Bsd/2,\yPt)
+      arc[start angle=180, end angle=90, radius=\Rsd] -- (\xce,\ybt)
+      arc[start angle=90, end angle=0, radius=\Rsd]
+      -- (\Bsj/2,\yPd) -- (\Bsz/2,\yPj) -- (\Bsz/2,\yPz)
+      arc[start angle=90-\aPz, end angle=90-2*\bet+\aPz, radius=\Rbor]} } -- cycle}%
+  % useky zubu v soustave zubu (osa zubu svisle); (90 -/+ bet +/- aSd : rSd) = stredy zaobleni sousednich drazek (Sd)
+  \def\vysUsekA{(90-\bet+\aPz:\rPz) arc[start angle=90-\bet+\aPz, end angle=90+\bet-\aPz, radius=\rPz]
+    -- (90+\bet-\aPj:\rPj) arc[start angle=90+\bet-\aPj, end angle=90-\bet+\aPj, radius=\rPj] -- cycle}%
+  \def\vysUsekB{(90-\bet+\aPj:\rPj) arc[start angle=90-\bet+\aPj, end angle=90+\bet-\aPj, radius=\rPj]
+    -- (90+\bet-\aPd:\rPd) arc[start angle=90+\bet-\aPd, end angle=90-\bet+\aPd, radius=\rPd] -- cycle}%
+  \def\vysUsekZ{(90-\bet+\aPd:\rPd) arc[start angle=90-\bet+\aPd, end angle=90+\bet-\aPd, radius=\rPd]
+    -- ($(90+\bet-\aSd:\rSd)+(\bet:\Rsd)$) -- ($(90-\bet+\aSd:\rSd)+(180-\bet:\Rsd)$) -- cycle}%
+  \def\vysUsekY{($(90-\bet+\aSd:\rSd)+(180-\bet:\Rsd)$) arc[start angle=180-\bet, end angle=90-\bet, radius=\Rsd]
+    -- ($(0,\dSj)+(90-\bet:\rjh)$) arc[start angle=90-\bet, end angle=90+\bet, radius=\rjh]
+    -- ($(90+\bet-\aSd:\rSd)+(90+\bet:\Rsd)$) arc[start angle=90+\bet, end angle=\bet, radius=\Rsd] -- cycle}%
+  \def\vysVysec#1#2#3#4{({#1-#2}:#3) arc[start angle={#1-#2}, end angle={#1+#2}, radius=#3]
+    -- ({#1+#2}:#4) arc[start angle={#1+#2}, end angle={#1-#2}, radius=#4] -- cycle}%
+  % ---------- vyplne (bez obrysu) ----------
+  \path[fill=obrStator, even odd rule] \vysStatorObrys;
+  \foreach \n in {-3,...,2}{
+    \begin{scope}[rotate={(2*\n+1)*\bet}]
+      \path[fill=obrUsek1a] \vysUsekA;  \path[fill=obrUsek1b] \vysUsekB;
+      \path[fill=obrUsek2] \vysUsekZ; \path[fill=obrUsek3] \vysUsekY;
+    \end{scope}}
+  \foreach \n in {-3,...,3}{\path[fill=obrUsek4, rotate={2*\n*\bet}] (-\xce,\ybt) rectangle (\xce,\ynt);}
+  \path[fill=obrHridel] (0,0) circle[radius=\Rin];
+  \path[fill=obrRotor, even odd rule] (0,0) circle[radius=\Rrot] (0,0) circle[radius=\Rin];
+  \foreach \n in {-3,...,3}{
+    \pgfmathsetmacro{\sl}{90+2*\n*\bet}  \pgfmathsetmacro{\al}{\sl-\bet}
+    \path[fill=obrUsek5] \vysVysec{\al}{\pht/2}{\Rrot}{\Rin};
+    \path[fill=obrUsek6]  \vysVysec{\sl}{\phs/2}{\Rrot}{\Rin};}
+  \foreach \n in {-3,...,2}{
+    \pgfmathsetmacro{\al}{90+(2*\n+1)*\bet}
+    \path[fill=obrMezera] \vysVysec{\al}{\pht/2}{\Rrot}{\Rbor};}
+  % ---------- vsechny hrany jednim tahem (stejna seda, kazda hrana jen jednou nad vyplnemi) ----------
+  \draw[vysobrys] \vysStatorObrys
+    (0,0) circle[radius=\Rrot] (0,0) circle[radius=\Rin]
+    \foreach \n in {-3,...,2}{ {[rotate={(2*\n+1)*\bet}] \vysUsekA \vysUsekB \vysUsekZ \vysUsekY} }
+    \foreach \n in {-3,...,3}{ {[rotate={2*\n*\bet}] (-\xce,\ybt) rectangle (\xce,\ynt)} }
+    \foreach \n in {-3,...,3}{ \vysVysec{90+2*\n*\bet-\bet}{\pht/2}{\Rrot}{\Rin} \vysVysec{90+2*\n*\bet}{\phs/2}{\Rrot}{\Rin} }
+    \foreach \n in {-3,...,2}{ \vysVysec{90+(2*\n+1)*\bet}{\pht/2}{\Rrot}{\Rbor} };
+  \end{scope}
+  % carkovane strany vysece a stred (obe ze stredu ven, aby mely shodny vzor carek)
+  \draw[line width=0.62pt, black!67, dash pattern=on 4.5pt off 2.8pt] (0,0) -- (90-4*\bet:\Rso+2.5);
+  \draw[line width=0.62pt, black!67, dash pattern=on 4.5pt off 2.8pt] (0,0) -- (90+4*\bet:\Rso+2.5);
+  \fill[black!67] (0,0) circle[radius=0.4mm];
+  % popisky useku
+  \foreach \n in {-2,...,1}{
+    \pgfmathsetmacro{\al}{90+(2*\n+1)*\bet}
+    \node[vyslbl] at (\al:{(\rPd+\yEp)/2}) {2};
+    \node[vyslbl] at (\al:\ybt+\hjh/2) {3};
+    \node[vyslbl] at (\al:\rRn) {5};}
+  \foreach \n in {-1,...,1}{
+    \pgfmathsetmacro{\sl}{90+2*\n*\bet}
+    \node[vyslbl] at (\sl:\ybt+\hjh/2) {4};
+    \node[vyslbl] at (\sl:\rRn) {6};}
+  % rozptyl v drazce
+  \node[vyslbl] at (90+2*\bet:\yPt-1.5) {$\sigma_\mathrm{Y}$};
+  \node[vyslbl] at (90+2*\bet:\yPd+3.2) {$\sigma_\mathrm{T}$};
+  % spojnik j na levem okraji prostredniho a krajniho praveho mostu 4 (prodlouzen o pul tloustky obrysu, at licuje s vnejsi hranou sede cary)
+  \draw[line width=1.3pt, shorten <=-0.285pt, shorten >=-0.285pt] (-\xce,\ybt) -- (-\xce,\ynt);
+  \node[vyslbl, anchor=east] at (-\xce-1.0,\ybt+\hjh/2) {j};
+  \begin{scope}[rotate=-4*\bet]
+    \draw[line width=1.3pt, shorten <=-0.285pt, shorten >=-0.285pt] (-\xce,\ybt) -- (-\xce,\ynt);
+    \node[vyslbl, anchor=-4*\bet] at (-\xce-1.0,\ybt+\hjh/2) {j};% stejne odsazeni kolmo na caru jako vlevo
+  \end{scope}
+  % vnitrni cast rotoru 7 a osy zubu (teckovane, kratke, od kraje rotoru ke stredu)
+  \node[vyslbl] at (90:8.5) {7};
+  \foreach \al in {90+3*\bet, 90+\bet, 90-\bet, 90-3*\bet}{
+    \draw[line width=0.7pt, dotted] (\al:\Rin) -- (\al:19.5);}
+  % 1a, 1b, delta s odkazovymi carami na levy zub
+  \coordinate (pa) at (90+\aPz+2.5:{(\Rbor+\rPj)/2});
+  \coordinate (pb) at (90+\aPz+6:{(\rPj+\rPd)/2});
+  \coordinate (pd) at (90+\aPz+7.23:{(\Rrot+\Rbor)/2});
+  \node[vyslbl, name=la] at (0.8,\yPd+4.4) {1a};
+  \node[vyslbl, name=lb] at (0.6,\yPd+10.4) {1b};
+  \node[vyslbl, name=ld] at ($(pd)+(3.66,-3.23)$) {$\delta$};
+  \draw[vysodk] (la) -- (pa); \fill (pa) circle[radius=0.3mm];
+  \draw[vysodk] (lb) -- (pb); \fill (pb) circle[radius=0.3mm];
+  \draw[vysodk] (ld) -- (pd); \fill (pd) circle[radius=0.3mm];
+\end{tikzpicture}%
+\catcode45=\sekCatMinus\relax%
+\endgroup

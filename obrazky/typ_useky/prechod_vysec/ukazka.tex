@@ -1,0 +1,68 @@
+% Ukazka pouziti obrazku "Prechod toku v kruhove vyseci".
+% Prelozte:  pdflatex ukazka.tex   (soubor prechod_vysec.tex musi lezet vedle)
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage[margin=25mm]{geometry}
+
+% --- jedine, co obrazek potrebuje: ---------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+% -------------------------------------------------------------------------
+
+% (volitelne) barvy pro VSECHNY obrazky v dokumentu, napr.:
+% \colorlet{obrTok}{red!75!black}
+
+\begin{document}
+\section*{Přechod toku v kruhové výseči}
+Přechod z radiálního směru na obvodový (konformní obraz obdélníku).
+
+\begin{figure}[htbp]
+  \centering
+  \input{prechod_vysec}
+  \caption{Doporučené nastavení (\texttt{\string\sekmeritko} = 1)}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \def\sekmeritko{0.6}% plati jen uvnitr tohoto figure
+  \input{prechod_vysec}
+  \caption{Menší měřítko: \texttt{\textbackslash def\textbackslash sekmeritko\{0.6\}}. Písmo a tloušťky čar zůstávají.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \colorlet{obrTok}{blue!70!black}%
+  \colorlet{obrZelezo}{orange!15}%
+  \input{prechod_vysec}
+  \caption{Vlastní barvy jen pro tento obrázek (\texttt{\string\colorlet} před \texttt{\string\input}).}
+\end{figure}
+
+\clearpage
+\subsection*{Všechny volby a barvy}
+\begin{tabular}{@{}ll@{}}
+\texttt{\textbackslash def\textbackslash sekmeritko\{1\}} & měřítko geometrie (písmo a tloušťky čar se nemění) \\
+\texttt{\textbackslash def\textbackslash sekPolohy\{0.2,0.4,0.6,0.8\}} & relativní polohy silokřivek na portech (čísla 0…1) \\
+\end{tabular}
+
+\medskip
+\begingroup % vzorky vychozich barev (stejne definice jako uvnitr obrazku)
+\colorlet{obrCara}{black}%
+\colorlet{obrZelezo}{black!8}%
+\colorlet{obrPort}{blue!18!white!80!blue}%
+\colorlet{obrPopisPortu}{blue!60!black}%
+\colorlet{obrTok}{red!75!black}%
+\colorlet{obrSilocara}{obrTok!60}%
+\colorlet{obrPomocna}{black!50}%
+\begin{tabular}{@{}lll@{}}
+\fcolorbox{black!40}{obrCara}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrCara} & hlavní čáry a text \\
+\fcolorbox{black!40}{obrZelezo}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrZelezo} & výplň železa / magnetického obvodu \\
+\fcolorbox{black!40}{obrPort}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrPort} & porty (plochy vstupu/výstupu toku) \\
+\fcolorbox{black!40}{obrPopisPortu}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrPopisPortu} & popisky portů \\
+\fcolorbox{black!40}{obrTok}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrTok} & magnetický tok: šipky a popisky \\
+\fcolorbox{black!40}{obrSilocara}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrSilocara} & silokřivky (výchozí: odvozeno z obrTok) \\
+\fcolorbox{black!40}{obrPomocna}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrPomocna} & pomocné a odkazové čáry \\
+\end{tabular}
+\endgroup
+\end{document}

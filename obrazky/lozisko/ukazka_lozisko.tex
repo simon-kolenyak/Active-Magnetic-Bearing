@@ -1,0 +1,27 @@
+% Ukazka: vsechny obrazky kategorie "Aktivni magneticke lozisko" v jedne mrizce (jako v diplomove praci).
+% Prelozte z teto slozky:  pdflatex ukazka_lozisko.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage[margin=25mm]{geometry}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{vysec_rotor/vysec_rotor}}
+    \caption{Rotor}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\linewidth}
+    \centering
+    \makebox[\linewidth]{\input{vysec_stator/vysec_stator}}
+    \caption{Stator}
+  \end{subfigure}
+
+  \caption{Aktivní magnetické ložisko}
+\end{figure}
+\end{document}

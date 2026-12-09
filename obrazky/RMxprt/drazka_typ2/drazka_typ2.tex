@@ -1,0 +1,143 @@
+% ============================================================================
+%  Drazka typu 2
+%  Primy klin, puloblouk na dne.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{drazka_typ2}      % ve slozce: \input{obrazky/drazka_typ2}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    napr. \def\sekmeritko{1}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrZelezo      black!8                 vypln zeleza / magnetickeho obvodu
+%    obrPozadi      white                   pozadi: drazky, vyrezy, vypln soucastek
+%    obrPomocna     black!50                pomocne a odkazove cary
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrZelezo}{black!8}%                      vypln zeleza / magnetickeho obvodu
+\obrBarva{obrPozadi}{white}%                        pozadi: drazky, vyrezy, vypln soucastek
+\obrBarva{obrPomocna}{black!50}%                    pomocne a odkazove cary
+\edef\sekCatMinus{\the\catcode45}\catcode45=12\relax% '-' jako obycejny znak (cesky babel)
+\providecommand{\sekmeritko}{1}%                    meritko geometrie (pismo a tloustky car se nemeni)
+% gradienty seda -> bila pres celou sirku/polomer cesty (deklarace jen jednou)
+\ifdefined\drFadeDefined\else
+  \def\drFadeDefined{}%
+  \pgfdeclarehorizontalshading[obrZelezo,obrPozadi]{drFadeL}{100bp}{color(0bp)=(obrPozadi); color(25bp)=(obrPozadi); color(75bp)=(obrZelezo); color(100bp)=(obrZelezo)}%
+  \pgfdeclarehorizontalshading[obrZelezo,obrPozadi]{drFadeR}{100bp}{color(0bp)=(obrZelezo); color(25bp)=(obrZelezo); color(75bp)=(obrPozadi); color(100bp)=(obrPozadi)}%
+  \pgfdeclareverticalshading[obrZelezo,obrPozadi]{drFadeB}{100bp}{color(0bp)=(obrPozadi); color(25bp)=(obrPozadi); color(75bp)=(obrZelezo); color(100bp)=(obrZelezo)}%
+  \pgfdeclareradialshading[obrZelezo,obrPozadi]{drFadeC}{\pgfpointorigin}{color(0bp)=(obrZelezo); color(25bp)=(obrPozadi); color(50bp)=(obrPozadi)}%
+\fi
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm, line join=round,
+    hran/.style={line width=0.6pt},
+    pom/.style={line width=0.3pt, obrPomocna},
+    kota/.style={line width=0.4pt, {Latex[length=1.3mm]}-{Latex[length=1.3mm]}},
+    kotaR/.style={line width=0.4pt, -{Latex[length=1.3mm]}},
+    lbl/.style={font=\small, inner sep=1.5pt}]
+  % --- chytre koty: kratsi nez 4.2 mm (po meritku) -> sipky zvenku
+  \def\drKV#1#2#3{% svisla: x, y1 (horni), y2 (dolni)
+    \pgfmathparse{abs(#2-#3)*\sekmeritko<0.42 ? 1 : 0}%
+    \ifnum\pgfmathresult=1
+      \draw[line width=0.4pt] (#1, #2) -- (#1, #3);
+      \draw[kotaR] (#1, {#2+0.3/\sekmeritko}) -- (#1, #2);
+      \draw[kotaR] (#1, {#3-0.3/\sekmeritko}) -- (#1, #3);
+    \else
+      \draw[kota] (#1, #2) -- (#1, #3);
+    \fi}%
+  \def\drKH#1#2#3{% vodorovna: y, x1 (levy), x2 (pravy)
+    \pgfmathparse{abs(#3-#2)*\sekmeritko<0.42 ? 1 : 0}%
+    \ifnum\pgfmathresult=1
+      \draw[line width=0.4pt] (#2, #1) -- (#3, #1);
+      \draw[kotaR] ({#2-0.3/\sekmeritko}, #1) -- (#2, #1);
+      \draw[kotaR] ({#3+0.3/\sekmeritko}, #1) -- (#3, #1);
+    \else
+      \draw[kota] (#2, #1) -- (#3, #1);
+    \fi}%
+  % --- rozmery (spolecne pro vsechny typy, aby sedely urovne)
+  \def\drP{2.8}     % sirka vykreslene casti zeleza
+  \def\drD{4.0}     % hloubka drazky od vzduchove mezery ke dnu
+  \def\drJ{0.55}    % kus jha pod dnem drazky
+  \def\drW{0.35}    % sirka pruhu vyblednuti
+  \def\drBo{0.5}    % Bs0: sirka otevreni
+  \def\drHo{0.35}   % Hs0
+  \def\drHa{0.45}   % Hs1
+  \def\drBa{1.1}    % Bs1
+  \def\drBb{1.5}    % Bs2
+  \def\drRs{0}   % Rs: polomer zaobleni dna (typ 3, 4)
+  \pgfmathsetmacro{\drYa}{-\drHo-\drHa}   % zacatek bocnic (konec klinu)
+  \pgfmathsetmacro{\drYb}{-\drD+\drBb/2}   % konec bocnic (zacatek dna)
+  \pgfmathsetmacro{\drDn}{-\drD}          % dno
+  \pgfmathsetmacro{\drYj}{-\drD-\drJ}     % spodni okraj vykresleneho jha
+  % vyblednuti: spojity gradient (PDF shading, bez pruhlednosti) v uzkem pruhu na bocich a dole;
+  % v rozich radialni gradient se stredem v rohu plne plochy -> navazuje bez svu
+  \shade[shading=drFadeL] ({-\drP/2-\drW}, 0) rectangle ({-\drP/2}, \drYj);
+  \shade[shading=drFadeR] ({\drP/2}, 0) rectangle ({\drP/2+\drW}, \drYj);
+  \shade[shading=drFadeB] ({-\drP/2}, \drYj) rectangle ({\drP/2}, {\drYj-\drW});
+  \begin{scope}
+    \clip ({-\drP/2-\drW}, \drYj) rectangle ({-\drP/2}, {\drYj-\drW});
+    \shade[shading=drFadeC] ({-\drP/2}, \drYj) circle[radius=\drW];
+  \end{scope}
+  \begin{scope}
+    \clip ({\drP/2}, \drYj) rectangle ({\drP/2+\drW}, {\drYj-\drW});
+    \shade[shading=drFadeC] ({\drP/2}, \drYj) circle[radius=\drW];
+  \end{scope}
+  \fill[obrZelezo] ({-\drP/2}, 0) rectangle ({\drP/2}, \drYj);   % hlavni plocha zeleza
+  \fill[obrPozadi] ({-\drBo/2}, 0) -- ({-\drBo/2}, -\drHo) -- ({-\drBa/2}, \drYa) -- ({-\drBb/2}, \drYb) arc[start angle=180, end angle=360, radius={\drBb/2}] -- ({\drBa/2}, \drYa) -- ({\drBo/2}, -\drHo) -- ({\drBo/2}, 0) -- cycle;                         % drazka
+  % --- koty (kresli se pod obrysem drazky; pomocne cary zacinaji na hrane, presah 1.2 mm)
+  \pgfmathsetmacro{\drNd}{max(2, round(((\drW+0.1)*\sekmeritko*28.4528/2+1)/2))}   % pocet carek prodlouzeni mezery
+  \pgfmathsetmacro{\drXk}{\drP/2+(4*\drNd-3)/28.4528/\sekmeritko}   % svisla kotovaci cara vpravo: stredem posledni carky
+  \pgfmathsetmacro{\drXa}{\drBa/2}
+  \pgfmathsetmacro{\drXb}{\drBb/2}
+  \draw[pom] ({-\drBo/2}, 0) -- ({-\drBo/2}, {0.45+0.06/\sekmeritko});  \draw[pom] ({\drBo/2}, 0) -- ({\drBo/2}, {0.45+0.06/\sekmeritko});
+  \drKH{0.45}{-\drBo/2}{\drBo/2}
+  \node[lbl, above, yshift=1.5pt] at (0, 0.45) {$B_\mathrm{s0}$};
+  % Hs0
+  \draw[pom] ({\drBo/2}, -\drHo) -- ({\drXk+0.06/\sekmeritko}, -\drHo);
+  % Hs0: kotovaci cara bez sipek, jedna sipka zvenku shora (dolni konec sdili sipku Hs1)
+  \draw[line width=0.4pt] (\drXk, 0) -- (\drXk, -\drHo);
+  \draw[kotaR] (\drXk, {0.3/\sekmeritko}) -- (\drXk, 0);
+  \node[lbl, anchor=south west] at ({\drXk+0.06/\sekmeritko}, 0) {$H_\mathrm{s0}$};
+  % Hs1
+  \draw[pom] ({\drXa}, \drYa) -- ({\drXk+0.06/\sekmeritko}, \drYa);
+  % Hs1: sipky na obou koncich
+  \draw[kota] (\drXk, -\drHo) -- (\drXk, \drYa);
+  \node[lbl, anchor=west] at ({\drXk+0.06/\sekmeritko}, {(-\drHo+\drYa)/2}) {$H_\mathrm{s1}$};
+  % Hs2
+  \draw[pom] ({\drXb}, \drYb) -- ({\drXk+0.06/\sekmeritko}, \drYb);
+  \draw[kota] (\drXk, \drYa) -- (\drXk, \drYb);
+  \node[lbl, anchor=west] at ({\drXk+0.06/\sekmeritko}, {(\drYa+\drYb)/2}) {$H_\mathrm{s2}$};
+  % Bs1
+  \draw[kota] ({-\drBa/2}, \drYa) -- node[lbl, below] {$B_\mathrm{s1}$} ({\drBa/2}, \drYa);
+  % Bs2
+  \draw[kota] ({-\drBb/2}, \drYb) -- node[lbl, above] {$B_\mathrm{s2}$} ({\drBb/2}, \drYb);
+  % --- vzduchova mezera a obrys drazky (nad kotami)
+  \draw[hran] ({-\drP/2}, 0) -- ({-\drBo/2}, 0) -- ({-\drBo/2}, -\drHo) -- ({-\drBa/2}, \drYa) -- ({-\drBb/2}, \drYb) arc[start angle=180, end angle=360, radius={\drBb/2}] -- ({\drBa/2}, \drYa) -- ({\drBo/2}, -\drHo) -- ({\drBo/2}, 0) -- ({\drP/2}, 0);
+  % carkovani od hrany zeleza ven, delka = cely pocet carek (n carek, n-1 mezer po 2 pt),
+  % takze obe strany konci celou carkou pri libovolnem meritku
+  \pgfmathsetmacro{\drLd}{(2*\drNd-1)*2}
+  \draw[line width=0.6pt, dash pattern=on 2pt off 2pt] ({-\drP/2}, 0) -- ++({-\drLd pt}, 0);
+  \draw[line width=0.6pt, dash pattern=on 2pt off 2pt] ({\drP/2}, 0) -- ++({\drLd pt}, 0);
+  % --- spolecny ramecek, symetricky kolem osy drazky
+  % sirka: kotovaci cara vpravo + popisek s pevnou velikosti pisma -> prepocet podle meritka
+  % ramecek = presne bounding box (symetricky kolem osy drazky, nezavisle na sirce popisku)
+  \pgfresetboundingbox
+  \pgfmathsetmacro{\drXr}{\drXk+0.71/\sekmeritko}
+  \path ({-\drXr}, {\drYj-\drW}) ({\drXr}, {0.45+0.52/\sekmeritko});
+\end{tikzpicture}%
+\catcode45=\sekCatMinus\relax% obnoveni puvodniho stavu '-'
+\endgroup

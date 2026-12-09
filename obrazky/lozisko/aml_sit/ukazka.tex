@@ -1,0 +1,79 @@
+% Ukazka pouziti obrazku "Reluktancni sit AML".
+% Prelozte:  pdflatex ukazka.tex   (soubor aml_sit.tex musi lezet vedle)
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage[margin=25mm]{geometry}
+
+% --- jedine, co obrazek potrebuje: ---------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+% -------------------------------------------------------------------------
+
+% (volitelne) barvy pro VSECHNY obrazky v dokumentu, napr.:
+% \colorlet{obrTok}{red!75!black}
+
+\begin{document}
+\section*{Reluktanční síť AML}
+Topologie reluktanční sítě dvanáctipólového ložiska s podbarvením fází. Velikost písma se nastavuje zvlášť (\verb|\vysfont|); poměr \verb|\vysfont|/\verb|\sekmeritko| držte zhruba do 16, jinak se popisky nevejdou do zubů.
+
+\begin{figure}[htbp]
+  \centering
+  \def\sekmeritko{0.5}\def\vysfont{8}%
+  \input{aml_sit}
+  \caption{Doporučené nastavení (\texttt{\string\sekmeritko} = 0.5)}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \def\sekmeritko{0.4}\def\vysfont{6.5}% plati jen uvnitr tohoto figure
+  \input{aml_sit}
+  \caption{Menší měřítko: \texttt{\textbackslash def\textbackslash sekmeritko\{0.4\}\textbackslash def\textbackslash vysfont\{6.5\}}. Písmo a tloušťky čar zůstávají.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \colorlet{obrTok}{blue!70!black}%
+  \colorlet{obrUsek3}{red!25}%
+  \def\sekmeritko{0.5}\def\vysfont{8}%
+  \input{aml_sit}
+  \caption{Vlastní barvy jen pro tento obrázek (\texttt{\string\colorlet} před \texttt{\string\input}).}
+\end{figure}
+
+\clearpage
+\subsection*{Všechny volby a barvy}
+\begin{tabular}{@{}ll@{}}
+\texttt{\textbackslash def\textbackslash sekmeritko\{0.62\}} & měřítko geometrie (písmo a tloušťky čar se nemění) \\
+\texttt{\textbackslash def\textbackslash vysfont\{10\}} & velikost písma popisků [pt] \\
+\texttt{\textbackslash def\textbackslash podbarveni\{100\}} & sytost podbarvení úseků [\%] \\
+\end{tabular}
+
+\medskip
+\begingroup % vzorky vychozich barev (stejne definice jako uvnitr obrazku)
+\colorlet{obrCara}{black}%
+\colorlet{obrPozadi}{white}%
+\colorlet{obrObrys}{black!60}%
+\definecolor{obrUsek3}{HTML}{E8A0B8}%
+\definecolor{obrUsek4}{HTML}{83CAB3}%
+\definecolor{obrUsek5}{HTML}{B9B4ED}%
+\definecolor{obrFazeA}{HTML}{D4537E}%
+\definecolor{obrFazeB}{HTML}{1D9E75}%
+\definecolor{obrFazeC}{HTML}{7F77DD}%
+\colorlet{obrTok}{red!75!black}%
+\colorlet{obrPsi}{blue!80!black}%
+\begin{tabular}{@{}lll@{}}
+\fcolorbox{black!40}{obrCara}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrCara} & hlavní čáry a text \\
+\fcolorbox{black!40}{obrPozadi}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrPozadi} & pozadí: drážky, výřezy, výplň součástek \\
+\fcolorbox{black!40}{obrObrys}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrObrys} & obrysy úseků \\
+\fcolorbox{black!40}{obrUsek3}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrUsek3} & úsek 3 (uzel Y) / fáze A \\
+\fcolorbox{black!40}{obrUsek4}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrUsek4} & úsek 4 (most) / fáze B \\
+\fcolorbox{black!40}{obrUsek5}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrUsek5} & úsek 5 (uzel R) / fáze C \\
+\fcolorbox{black!40}{obrFazeA}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrFazeA} & popisky fáze A \\
+\fcolorbox{black!40}{obrFazeB}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrFazeB} & popisky fáze B \\
+\fcolorbox{black!40}{obrFazeC}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrFazeC} & popisky fáze C \\
+\fcolorbox{black!40}{obrTok}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrTok} & magnetický tok: šipky a popisky \\
+\fcolorbox{black!40}{obrPsi}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrPsi} & spřažený tok $\psi$ \\
+\end{tabular}
+\endgroup
+\end{document}

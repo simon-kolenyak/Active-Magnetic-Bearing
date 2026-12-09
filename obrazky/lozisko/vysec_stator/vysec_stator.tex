@@ -1,0 +1,184 @@
+% ============================================================================
+%  Geometrie vysece - stator
+%  Detail statoru: body P_0 az P_3, S_d, R_s, x_c, most h_j, oblouky kolem
+%  S_j.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{vysec_stator}      % ve slozce: \input{obrazky/vysec_stator}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    napr. \def\sekmeritko{1}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrZelezo      black!8                 vypln zeleza / magnetickeho obvodu
+%    obrPozadi      white                   pozadi: drazky, vyrezy, vypln soucastek
+%    obrPomocna     black!50                pomocne a odkazove cary
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrZelezo}{black!8}%                      vypln zeleza / magnetickeho obvodu
+\obrBarva{obrPozadi}{white}%                        pozadi: drazky, vyrezy, vypln soucastek
+\obrBarva{obrPomocna}{black!50}%                    pomocne a odkazove cary
+\edef\sekCatMinus{\the\catcode45}\catcode45=12\relax%
+\providecommand{\sekmeritko}{1}%                    meritko geometrie (pismo a tloustky car se nemeni)
+\begin{tikzpicture}[color=obrCara, x=1.45*\sekmeritko mm, y=1.45*\sekmeritko mm,
+    hran/.style={line width=0.6pt, line cap=round, line join=round},
+    osa/.style={line width=0.35pt, dash pattern=on 6pt off 1.5pt on 0.8pt off 1.5pt},
+    osaZv/.style={line width=0.7pt, dash pattern=on 6pt off 1.5pt on 0.8pt off 1.5pt},
+    rez/.style={line width=0.4pt, black!67, dash pattern=on 4.5pt off 2.8pt},
+    ram/.style={line width=0.4pt, black!60},
+    del/.style={line width=0.3pt, black!55},
+    pom/.style={line width=0.3pt, obrPomocna},
+    bod/.style={circle, fill, inner sep=0pt, minimum size=1.1mm},
+    stred/.style={circle, fill, inner sep=0pt, minimum size=0.75mm},
+    odk/.style={line width=0.3pt, obrPomocna, shorten <=0.4mm},
+    lbl/.style={inner sep=1.2pt},
+    kota/.style={line width=0.4pt, {Latex[length=1.3mm]}-{Latex[length=1.3mm]}},
+    kotaR/.style={line width=0.4pt, -{Latex[length=1.3mm]}}]
+  % --- parametry [mm]
+  \def\Q{12}
+  \pgfmathsetmacro{\Rr}{33}      % polomer rotoru
+  \pgfmathsetmacro{\rin}{22}     % vnitrni polomer rotoru
+  \pgfmathsetmacro{\Ri}{34}      % polomer vrtani statoru
+  \pgfmathsetmacro{\Bo}{2.4}     % Bs0
+  \pgfmathsetmacro{\Ba}{8}       % Bs1
+  \pgfmathsetmacro{\Bb}{13.2}    % Bs2
+  \pgfmathsetmacro{\Ho}{1.5}     % Hs0
+  \pgfmathsetmacro{\Ha}{2}       % Hs1
+  \pgfmathsetmacro{\Hb}{12}      % Hs2
+  \pgfmathsetmacro{\Rs}{5}       % zaobleni dna drazky a vyrezu
+  \pgfmathsetmacro{\hj}{14}      % tloustka jha (most)
+  \pgfmathsetmacro{\Rso}{\Ri+\Ho+\Ha+\Hb+2*\Rs+\hj}  % vnejsi polomer statoru
+  % --- odvozene
+  \pgfmathsetmacro{\bet}{180/\Q}                % uhel beta = pi/Q [deg]
+  \pgfmathsetmacro{\yO}{sqrt(\Ri*\Ri-\Bo*\Bo/4)}  % roh otevreni na vrtani
+  \pgfmathsetmacro{\yA}{\yO+\Ho}
+  \pgfmathsetmacro{\yB}{\yA+\Ha}
+  \pgfmathsetmacro{\yH}{\yB+\Hb}
+  \pgfmathsetmacro{\xc}{\Bb/2-\Rs}
+  \pgfmathsetmacro{\yb}{\yH+\Rs}                  % dno drazky
+  \pgfmathsetmacro{\yn}{\yb+\hj}                  % dno vyrezu
+  \pgfmathsetmacro{\ao}{asin(\Bo/2/\Ri)}          % polovicni uhel otevreni na vrtani
+  % zaobleni vyrezu (stred (-xc, yn+Rs), polomer Rs) konci na obvodu statoru Rso: prusecik kruznic
+  \pgfmathsetmacro{\cY}{\yn+\Rs}
+  \pgfmathsetmacro{\cD}{sqrt(\xc*\xc+\cY*\cY)}
+  \pgfmathsetmacro{\cA}{(\Rso*\Rso-\Rs*\Rs+\cD*\cD)/(2*\cD)}
+  \pgfmathsetmacro{\cH}{sqrt(max(\Rso*\Rso-\cA*\cA,0))}
+  \pgfmathsetmacro{\Px}{-\cA*\xc/\cD-\cH*\cY/\cD}   % levy prusecik (x < 0)
+  \pgfmathsetmacro{\Py}{\cA*\cY/\cD-\cH*\xc/\cD}
+  \pgfmathsetmacro{\thN}{atan2(\Py-\cY,\Px+\xc)}     % uhel pocatku zaobleni na jeho kruznici
+  \pgfmathsetmacro{\thN}{\thN<0 ? \thN+360 : \thN}
+  \pgfmathsetmacro{\an}{atan2(-\Px,\Py)}             % polovicni uhel vyrezu na obvodu
+  % hranice useku site (1a|1b, 1b|2, rovina E 2|3, most 4, vnejsi oblouk uzlu Y kolem O, 5|6)
+  \pgfmathsetmacro{\rA}{sqrt(\Bo*\Bo/4+\yA*\yA)}  \pgfmathsetmacro{\aA}{atan2(\Bo/2,\yA)}
+  \pgfmathsetmacro{\rB}{sqrt(\Ba*\Ba/4+\yB*\yB)}  \pgfmathsetmacro{\aB}{atan2(\Ba/2,\yB)}
+  \pgfmathsetmacro{\EPb}{\Bb/2*sin(\bet)+\yH*cos(\bet)}       % vzdalenost roviny E od stredu
+  \pgfmathsetmacro{\EPa}{abs(\Bb/2*cos(\bet)-\yH*sin(\bet))}  % polovina sirky zubu v rovine E
+  \pgfmathsetmacro{\dO}{\xc/sin(\bet)}  \pgfmathsetmacro{\rO}{\yb-\xc/tan(\bet)}
+  \pgfmathsetmacro{\Ta}{90-2*\bet}               % vysec od osy drazky vlevo ...
+  \pgfmathsetmacro{\Tb}{90+2*\bet}               % ... po osu drazky vpravo
+  \begin{scope}
+    \clip (-10,\yO-4.8) rectangle (25,\Rso+1.5);
+    % zelezo
+    \fill[obrZelezo, even odd rule] (0,0) circle[radius=\Rso] (0,0) circle[radius=\Ri];
+    \fill[obrZelezo, even odd rule] (0,0) circle[radius=\Rr] (0,0) circle[radius=\rin];
+    % drazky a vyrezy (osy drazek po 2 beta)
+    \foreach \t in {-2,-1,0,1,2} {
+      \begin{scope}[rotate={2*\bet*\t}]
+        \fill[obrPozadi] (-\Bo/2,\yO) -- (-\Bo/2,\yA) -- (-\Ba/2,\yB) -- (-\Bb/2,\yH)
+          arc[start angle=180, end angle=90, radius=\Rs] -- (\xc,\yb)
+          arc[start angle=90, end angle=0, radius=\Rs] -- (\Ba/2,\yB) -- (\Bo/2,\yA) -- (\Bo/2,\yO) -- cycle;
+        \fill[obrPozadi] (\Px,\Rso+1) -- (\Px,\Py) arc[start angle=\thN, end angle=270, radius=\Rs]
+          -- (\xc,\yn) arc[start angle=270, end angle=540-\thN, radius=\Rs] -- (-\Px,\Rso+1) -- cycle;
+      \end{scope}
+    }
+    % hranice useku (tence)
+    \foreach \t in {-3,-1,1,3} {
+      \begin{scope}[rotate={\bet*\t}]   % osa zubu svisle
+        \draw[del] ({90-(\bet-\aA)}:\rA) arc[start angle={90-(\bet-\aA)}, end angle={90+(\bet-\aA)}, radius=\rA];
+        \draw[del] ({90-(\bet-\aB)}:\rB) arc[start angle={90-(\bet-\aB)}, end angle={90+(\bet-\aB)}, radius=\rB];
+        \draw[del] (-\EPa,\EPb) -- (\EPa,\EPb);
+        \draw[del] ({(\rO+\hj)*cos(90-\bet)},{\dO+(\rO+\hj)*sin(90-\bet)}) arc[start angle=90-\bet, end angle=90+\bet, radius=\rO+\hj];
+      \end{scope}
+    }
+    \foreach \t in {-2,-1,0,1,2} {
+      \begin{scope}[rotate={2*\bet*\t}]   % osa drazky svisle
+        \draw[del] (-\xc,\yb) -- (-\xc,\yn)  (\xc,\yb) -- (\xc,\yn);
+        \draw[del] ({90-\ao}:\rin) -- ({90-\ao}:\Rr)  ({90+\ao}:\rin) -- ({90+\ao}:\Rr);
+      \end{scope}
+    }
+    % obrysy
+    \foreach \t in {-2,-1,0,1,2} {
+      \begin{scope}[rotate={2*\bet*\t}]
+        \draw[hran] (-\Bo/2,\yO) -- (-\Bo/2,\yA) -- (-\Ba/2,\yB) -- (-\Bb/2,\yH)
+          arc[start angle=180, end angle=90, radius=\Rs] -- (\xc,\yb)
+          arc[start angle=90, end angle=0, radius=\Rs] -- (\Ba/2,\yB) -- (\Bo/2,\yA) -- (\Bo/2,\yO);
+        \draw[hran] (\Px,\Py) arc[start angle=\thN, end angle=270, radius=\Rs]
+          -- (\xc,\yn) arc[start angle=270, end angle=540-\thN, radius=\Rs];
+      \end{scope}
+    }
+    \foreach \t in {-4,-2,0,2} {   % oblouky vrtani a obvodu mezi drazkami / vyrezy
+      \pgfmathsetmacro{\s}{90+\bet*(\t)}
+      \draw[hran] ({\Ri*cos(\s+\ao)},{\Ri*sin(\s+\ao)}) arc[start angle=\s+\ao, end angle=\s+2*\bet-\ao, radius=\Ri];
+      \draw[hran] ({\Rso*cos(\s+\an)},{\Rso*sin(\s+\an)}) arc[start angle=\s+\an, end angle=\s+2*\bet-\an, radius=\Rso];
+    }
+    \draw[hran] (0,0) circle[radius=\Rr] (0,0) circle[radius=\rin];
+  \end{scope}
+  \draw[ram] (-10,\yO-4.8) rectangle (25,\Rso+1.5);
+  % osy uvnitr ramecku, popisky vpravo od osy u horni hrany
+  \draw[osaZv] (0,\yO-4.8) -- (0,\Rso+1.5);
+  \node[anchor=north west, lbl] at (0.35,\Rso+1.5-0.3) {$y$};
+  \pgfmathsetmacro{\yt}{\Rso+1.5}  \pgfmathsetmacro{\ybo}{\yO-4.8}
+  \draw[osa] ({\ybo/tan(90-\bet)},\ybo) -- ({\yt/tan(90-\bet)},\yt);
+  \node[anchor=north west, lbl] at ({\yt/tan(90-\bet)+0.45},\yt-0.3) {$y'$};
+  % body obrysu a stred zaobleni
+  \coordinate (A) at (\Bo/2,\yO);  \coordinate (P0) at (\Bo/2,\yA);  \coordinate (P1) at (\Ba/2,\yB);
+  \coordinate (P2) at (\Bb/2,\yH); \coordinate (Sd) at (\xc,\yH);
+  \draw[pom] (Sd) -- (\xc,\yb);   % hrana zaobleni u dna (druhy konec je bod P_2)
+  \draw[pom] (-\Bb/2,\yH) -- (Sd);   % kolmice na y skrz P_2 az k leve stene
+  \draw[kotaR] (Sd) -- (P2) node[pos=0.5, below, inner sep=1.5pt] {$R_\mathrm{s}$};
+  % pomocny bod S_E: prusecik roviny E (kolma na y' pres P_3) se svislici x = x_c
+  \coordinate (SE) at (\xc,{\yH+\Rs*tan(\bet)});
+  \draw[pom] (P2) -- ($(SE)!-0.12!(P2)$);
+  \foreach \b in {A,P0,P1,P2} \node[bod] at (\b) {};
+  \node[stred] at (Sd) {};  \node[stred] at (SE) {};
+  \node[lbl] (lSE) at (-2.5,\yH+1.85) {$S_E$};           \draw[odk] (SE) -- (lSE);
+  \node[lbl] (lA) at (-3.0,\yO-3.0) {$P_0$};              \draw[odk] (A) -- (lA);
+  \node[lbl] (lP0) at (-2.6,\yA+4.6) {$P_1$};          \draw[odk] (P0) -- (lP0);
+  \node[lbl] (lP1) at ($(P1)+(3.4,2.6)$) {$P_2$};          \draw[odk] (P1) -- (lP1);
+  \node[anchor=south west, lbl] at ($(P2)+(0.5,0.4)$) {$P_3$};
+  \node[lbl] (lSd) at (-3.0,\yH-2.1) {$S_\mathrm{d}$};  \draw[odk] (Sd) -- (lSd);
+  % prycka bodem P_2 kolma k y': polovina sirky zubu b_E/2 od osy y'
+  % most: vyska h_j a sirka 2 x_c
+  \draw[pom] (-\xc,\yb) -- (-\xc-4.4,\yb);  \draw[pom] (-\xc,\yn) -- (-\xc-4.4,\yn);
+  \draw[kota] (-\xc-3.8,\yb) -- (-\xc-3.8,\yn) node[midway, left, lbl] {$h_\mathrm{j}$};
+  \draw[pom] (\xc,\yn) -- (\xc,\yn+2.8);
+  \draw[line width=0.4pt] (0,\yn+2.2) -- (\xc,\yn+2.2);                                        % vnejsi kota (kratka)
+  \draw[kotaR] (-2.0,\yn+2.2) -- (0,\yn+2.2);  \draw[kotaR] (\xc+2.0,\yn+2.2) -- (\xc,\yn+2.2);
+  \node[anchor=south west, lbl] at (\xc+0.5,\yn+2.35) {$x_\mathrm{c}$};
+  % oblouky kolem S_j (stred mimo detail, viz celek): r_j prochazi rohem mostu u dna drazky, r_j + h_j je hranice useku 3
+  \coordinate (Sj) at (\xc,{\xc/tan(\bet)});
+  \begin{scope}\clip (-10,\yO-4.8) rectangle (25,\Rso+1.5);
+    \draw[del] ($(Sj)+(90-2*\bet:\rO)$) arc[start angle=90-2*\bet, end angle=90, radius=\rO];
+  \end{scope}
+  \pgfmathsetmacro{\aj}{90-0.8*\bet}  \pgfmathsetmacro{\ak}{90-0.55*\bet}
+  \node[lbl] (lrj) at ($(Sj)+(\aj:\rO+3.6)$) {$r_\mathrm{j}$};  \draw[odk] (lrj) -- ($(Sj)+(\aj:\rO)$);
+  \node[lbl] (lrk) at ($(Sj)+(\ak:\rO+\hj-4.6)$) {$r_\mathrm{j}+h_\mathrm{j}$};  \draw[odk] (lrk) -- ($(Sj)+(\ak:\rO+\hj)$);
+\end{tikzpicture}%
+\catcode45=\sekCatMinus\relax%
+\endgroup
