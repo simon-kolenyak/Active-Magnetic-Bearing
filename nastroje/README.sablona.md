@@ -95,8 +95,9 @@ python3 nastroje/sestav.py --kontrola   # jen ověří, že se vše přeloží
 ```
 
 Nový obrázek: vložte `obrazky/<kategorie>/<jmeno>/<jmeno>.tex` (tělo začíná `\begingroup` a barvami přes
-`\obrBarva{obrJmeno}{výchozí}`, viz existující soubory), doplňte řádek do `nastroje/katalog.py` a spusťte skript.
-Hlavičku souboru (komentáře nahoře) skript přepíše.
+`\obrBarva{obrJmeno}{výchozí}`, viz existující soubory) a spusťte skript. Obrázek i novou kategorii najde sám;
+hezčí název, popis a měřítka náhledu doplníte řádkem v `nastroje/katalog.py`.
+Hlavičku souboru (komentáře nahoře) i všechna `README.md` skript přepisuje – needitujte je ručně.
 
 Automatická kontrola na GitHubu: přesuňte `nastroje/kontrola-github.yml` do `.github/workflows/kontrola.yml`;
 při každém pushi se pak ověří, že se všechny ukázky přeloží.

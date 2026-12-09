@@ -43,6 +43,31 @@ def md(s):
     return re.sub(r'\\verb\|([^|]*)\|', r'`\1`', s)
 
 
+VYCHOZI_MERITKA = [(0.6, {}), (0.8, {}), (1.0, {})]
+
+
+def _doplnit_katalog():
+    """Obrazky, ktere lezi v obrazky/<kat>/<jmeno>/<jmeno>.tex, ale chybi v katalogu,
+    se pridaji automaticky (nazev = jmeno souboru). Chybejici kategorie se zalozi."""
+    znam = {(k['slozka'], j) for k in KATEGORIE for j, _, _ in k['obrazky']}
+    podle = {k['slozka']: k for k in KATEGORIE}
+    nove = []
+    for f in sorted(OBR.glob('*/*/*.tex')):
+        kat, jmeno = f.parent.parent.name, f.parent.name
+        if f.stem != jmeno or (kat, jmeno) in znam:
+            continue
+        if kat not in podle:
+            podle[kat] = {'slozka': kat, 'nazev': kat.replace('_', ' ').capitalize(), 'popis': '',
+                          'obrazky': [], 'meritka': VYCHOZI_MERITKA, 'doporucene': 2}
+            KATEGORIE.append(podle[kat])
+        pekne = jmeno.replace('_', ' ')
+        podle[kat]['obrazky'].append((jmeno, pekne[:1].upper() + pekne[1:], ''))
+        nove.append(f'{kat}/{jmeno}')
+    for n in nove:
+        print(f'POZNAMKA: {n} neni v nastroje/katalog.py -> pouzit vychozi nazev; '
+              f'pro hezci nazev a popis ho tam doplnte.')
+
+
 def polozky():
     for kat in KATEGORIE:
         vyj = kat.get('vyjimky', {})
@@ -117,7 +142,9 @@ def preloz(tex, adresar, jmeno='doc'):
 
 
 def png(pdf, cil, dpi):
-    subprocess.run(['pdftoppm', '-r', str(dpi), '-png', '-singlefile', str(pdf), str(cil.with_suffix(''))], check=True)
+    tmp = pdf.with_name(pdf.stem + '_png')
+    subprocess.run(['pdftoppm', '-r', str(dpi), '-png', '-singlefile', pdf.name, tmp.name], check=True, cwd=pdf.parent)
+    shutil.copy(tmp.with_suffix('.png'), cil)
 
 
 DOC = r'''\documentclass[border=3mm]{standalone}
@@ -295,11 +322,12 @@ def skupina(kat):
 
 
 def preloz_soubor(path):
-    with tempfile.TemporaryDirectory() as d:
-        d = Path(d)
-        # obrazky hleda pdflatex relativne ke slozce souboru -> prekladame primo tam, pomocne soubory uklidime
-        r = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'-output-directory={d}', path.name],
-                           cwd=path.parent, capture_output=True, text=True, encoding='latin-1')
+    with tempfile.TemporaryDirectory() as d0:
+        # kopie slozky do docasneho adresare: cesta k repu muze obsahovat diakritiku (Windows + pdflatex)
+        d = Path(d0) / 'src'
+        shutil.copytree(path.parent, d, ignore=shutil.ignore_patterns('*.png', '*.pdf', '*.md'))
+        r = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', path.name],
+                           cwd=d, capture_output=True, text=True, encoding='latin-1')
         if r.returncode != 0:
             log = (d / path.with_suffix('.log').name).read_text(encoding='latin-1')
             raise RuntimeError(f'{path}:\n' + '\n'.join(l for l in log.splitlines() if l.startswith('!'))[:800])
@@ -312,7 +340,8 @@ def preloz_soubor(path):
 def nahledy(p):
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
-        src = p['soubor'].as_posix()
+        shutil.copy(p['soubor'], d / 'obr.tex')   # cesta k repu muze obsahovat diakritiku
+        src = 'obr'
         m, v = p['meritka'][p['doporucene']]
         pdf = preloz(DOC % (PREAMBULE_MIN, f'{{\\def\\sekmeritko{{{fmt_m(m)}}}{defs(v)}\\input{{{src}}}}}'), d, 'nahled')
         png(pdf, p['slozka'] / 'nahled.png', DPI_NAHLED)
@@ -514,7 +543,14 @@ def main():
     ap.add_argument('--kontrola', action='store_true', help='jen prelozit ukazky (bez zapisu nahledu)')
     ap.add_argument('--bez-nahledu', action='store_true')
     a = ap.parse_args()
+    for prg in ('pdflatex', 'pdftoppm'):
+        if not shutil.which(prg) and not (a.kontrola and prg == 'pdftoppm'):
+            sys.exit(f'Chybi program "{prg}" v PATH (pdflatex: TeX Live/MiKTeX, pdftoppm: poppler).')
+    _doplnit_katalog()
     ps = list(polozky())
+    for p in ps:
+        if p['soubor'].exists() and not barvy_z(telo(p['soubor'])):
+            print(f'POZNAMKA: {p["kat"]["slozka"]}/{p["jmeno"]} nema zadne \\obrBarva{{...}} -> barvy nejdou menit.')
     for p in ps:
         assert p['soubor'].exists(), p['soubor']
     if not a.kontrola:
