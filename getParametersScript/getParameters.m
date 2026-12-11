@@ -9,8 +9,13 @@ function output = getParameters()
     end
 
     function [lef,Aef,C1,C2] = linearChangingArea(l,A1,A2)
-        C1 = abs(l*log(A2/A1)/(A2-A1));
-        C2 = abs(l/A1/A2);
+        if abs(A2/A1 - 1) < 1e-9        % A1 = A2 -> constant area (avoid 0/0)
+            C1 = abs(l/A1);
+            C2 = abs(l/A1^2);
+        else
+            C1 = abs(l*log(A2/A1)/(A2-A1));
+            C2 = abs(l/A1/A2);
+        end
         lef = C1^2/C2;
         Aef = C1/C2;
     end
@@ -53,7 +58,6 @@ function output = getParameters()
     g    = T{"$g0","Num"}*mm;       % nominal airgap
     Ri   = Rr + g;                  % stator inner radius
     Rrin = T{"Rr_in", "Num"}*mm;    % rotor inner radius
-    hj   = T{"hj", "Num"}*mm;       % stator yoke height
 
     % slot parameters
     Bs0 = T{"Bs0","Num"}*mm;        % opening width
@@ -63,6 +67,16 @@ function output = getParameters()
     Hs1 = T{"Hs1","Num"}*mm;        % wedge height
     Hs2 = T{"Hs2","Num"}*mm;        % body height
     Rs  = T{"Rs" ,"Num"}*mm;        % slot bottom rounding radius
+
+    % Bs2 and hj may be given as expressions in the table (str2double -> NaN),
+    % then they are computed from the same formulas as in the design file
+    if isnan(Bs2)
+        Bs2 = Bs1 + 2*Hs2*tan(beta);                          % parallel tooth flanks
+    end
+    hj = T{"hj", "Num"}*mm;         % stator yoke height
+    if isnan(hj)
+        hj = (2*(Ri + Hs0 + Hs1)*tan(beta) - Bs1)*cos(beta);
+    end
 
     %% Points and angles
 
