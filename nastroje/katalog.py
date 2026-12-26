@@ -151,7 +151,6 @@ POPISY_VOLEB = {
     'lozPopisky': 'popisky: 1 = zobrazit, 0 = skrýt',
     'lozTxtStator': 'text popisku statoru',
     'lozTxtVinuti': 'text popisku vinutí',
-    'lozTxtMezera': 'text popisku vzduchové mezery',
     'lozTxtRotor': 'text popisku rotoru',
     'lozTxtHridel': 'text popisku hřídele',
 }

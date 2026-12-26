@@ -44,7 +44,6 @@ Zapisují se před `\input`. Uvnitř prostředí `figure` platí jen pro daný o
 | `\def\lozPopisky{1}` | popisky: 1 = zobrazit, 0 = skrýt |
 | `\def\lozTxtStator{stator}` | text popisku statoru |
 | `\def\lozTxtVinuti{vinutí}` | text popisku vinutí |
-| `\def\lozTxtMezera{vzduchová mezera}` | text popisku vzduchové mezery |
 | `\def\lozTxtRotor{rotor}` | text popisku rotoru |
 | `\def\lozTxtHridel{hřídel}` | text popisku hřídele |
 

@@ -20,7 +20,6 @@
 %    \def\lozPopisky{1}                popisky: 1 = zobrazit, 0 = skryt
 %    \def\lozTxtStator{stator}         text popisku
 %    \def\lozTxtVinuti{vinutí}         text popisku
-%    \def\lozTxtMezera{vzduchová mezera} text popisku
 %    \def\lozTxtRotor{rotor}           text popisku
 %    \def\lozTxtHridel{hřídel}         text popisku
 %    napr. \def\sekmeritko{1}
@@ -41,7 +40,6 @@
 \providecommand{\lozPopisky}{1}%                    popisky: 1 = zobrazit, 0 = skryt
 \providecommand{\lozTxtStator}{stator}%             text popisku
 \providecommand{\lozTxtVinuti}{vinutí}%             text popisku
-\providecommand{\lozTxtMezera}{vzduchová mezera}%   text popisku
 \providecommand{\lozTxtRotor}{rotor}%               text popisku
 \providecommand{\lozTxtHridel}{hřídel}%             text popisku
 % vygenerovano skriptem lozisko3d.py -- rucne neupravovat
@@ -59,9 +57,6 @@
   \node[popis, anchor=west] (tlozTxtVinuti) at (7.727,4.032) {\lozTxtVinuti};
   \draw[odkaz] (tlozTxtVinuti.west) -- (4.628,3.604);
   \fill (4.628,3.604) circle (1.1pt);
-  \node[popis, anchor=west] (tlozTxtMezera) at (7.727,1.512) {\lozTxtMezera};
-  \draw[odkaz] (tlozTxtMezera.west) -- (3.262,2.116);
-  \fill (3.262,2.116) circle (1.1pt);
   \node[popis, anchor=east] (tlozTxtRotor) at (-0.900,5.184) {\lozTxtRotor};
   \draw[odkaz] (tlozTxtRotor.east) -- (2.589,4.406);
   \fill (2.589,4.406) circle (1.1pt);

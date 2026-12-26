@@ -51,7 +51,6 @@ UHEL_HRANY = 32                     # od jakeho zlomu [deg] se kresli hrana; men
 POPISKY = [
     ("lozTxtStator", "stator",           (Rso, 32, 0),                                        "R", .86),
     ("lozTxtVinuti", "vinutí",           (CIVKA_R0 + CIVKA_V / 2, 15, lef/2 + 1.2 + CIVKA_T), "R", .56),
-    ("lozTxtMezera", "vzduchová mezera", ((Rr + Ri) / 2, -78, lef / 2),                       "R", .21),
     ("lozTxtRotor",  "rotor",            ((Rh + Rr) / 2, 118, lef / 2),                       "L", .72),
     ("lozTxtHridel", "hřídel",           (0, 0, Lh),                                          "L", .32),
 ]
