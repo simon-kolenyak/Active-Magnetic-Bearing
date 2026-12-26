@@ -1,0 +1,118 @@
+% ============================================================================
+%  Heteropolarni a homopolarni usporadani
+%  Vlevo se poly N a S stridaji po obvodu a tok se uzavira v rovine rezu.
+%  Vpravo jsou v rovine rezu jen poly N, tok pokracuje osou rotoru do druhe
+%  roviny s poly S (podelny rez). Podelny rez skryje \hhPodelny{0}.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{hetero_homo}      % ve slozce: \input{obrazky/hetero_homo}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    \def\hhPodelny{1}                 podelny rez u homopolarniho: 1 = zobrazit, 0 = skryt
+%    \def\hhTxtHetero{heteropolární}   text pod levou casti
+%    \def\hhTxtHomo{homopolární}       text pod pravou casti
+%    napr. \def\sekmeritko{1}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+%    obrZelezo      black!8                 vypln zeleza / magnetickeho obvodu
+%    obrPolN        red!28                  severni pol (tok jde do rotoru)
+%    obrPolS        blue!25                 jizni pol (tok jde z rotoru)
+%    obrTok         red!75!black            magneticky tok: sipky a popisky
+%    obrPomocna     black!50                pomocne a odkazove cary
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka
+\obrBarva{obrCara}{black}%                          hlavni cary a text
+\obrBarva{obrZelezo}{black!8}%                      vypln zeleza / magnetickeho obvodu
+\obrBarva{obrPolN}{red!28}%                         severni pol (tok jde do rotoru)
+\obrBarva{obrPolS}{blue!25}%                        jizni pol (tok jde z rotoru)
+\obrBarva{obrTok}{red!75!black}%                    magneticky tok: sipky a popisky
+\obrBarva{obrPomocna}{black!50}%                    pomocne a odkazove cary
+\catcode45=12\relax%
+\providecommand{\sekmeritko}{1}%                    meritko geometrie (pismo a tloustky car se nemeni)
+\providecommand{\hhPodelny}{1}%                     podelny rez u homopolarniho: 1 = zobrazit, 0 = skryt
+\providecommand{\hhTxtHetero}{heteropolární}%       text pod levou casti
+\providecommand{\hhTxtHomo}{homopolární}%           text pod pravou casti
+% rozmery [cm]: vnejsi polomer, jho uvnitr, celo polu, rotor, hridel, pul sirky polu, tok ve jhu a v rotoru
+\def\Rso{2.15}\def\Ryi{1.74}\def\Rp{1.10}\def\Rr{1.03}\def\Rh{0.40}\def\w{0.175}\def\Rty{1.945}\def\Rtr{0.76}%
+\pgfmathsetmacro{\dl}{asin(\w/\Ryi)}%
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm, line cap=round, line join=round,
+    obrys/.style={line width=0.5pt},
+    tok/.style={line width=0.7pt, obrTok},
+    sip/.style={tok, -{Latex[length=1.5mm, width=1.2mm]}},
+    pol/.style={font=\scriptsize, inner sep=0.8pt},
+    popis/.style={font=\small, anchor=north, inner sep=0pt}]
+  % pol na uhlu #1, barva #2
+  \def\hhPol#1#2{%
+    \fill[#2, rotate=#1] (\Rp,-\w) rectangle (\Ryi,\w);
+    \draw[obrys, rotate=#1] (-\dl:\Ryi) -- (\Rp,-\w) -- (\Rp,\w) -- (\dl:\Ryi);
+    \draw[obrys] (#1+\dl:\Ryi) arc[start angle=#1+\dl, end angle=#1+30-\dl, radius=\sekmeritko*\Ryi cm];}
+  % spolecne zelezo pricneho rezu
+  \def\hhZelezo{%
+    \fill[obrZelezo, even odd rule] circle[radius=\Rso] circle[radius=\Ryi];
+    \draw[obrys] circle[radius=\Rso];
+    \draw[obrys, fill=obrZelezo, even odd rule] circle[radius=\Rr] circle[radius=\Rh];}
+  % ---------- heteropolarni: dvojice N/S, tok se uzavira v rovine rezu ----------
+  \begin{scope}
+    \hhZelezo
+    \foreach \n/\s in {75/45, 345/375, 315/285, 225/255, 195/165, 105/135}{
+      \hhPol{\n}{obrPolN}\hhPol{\s}{obrPolS}
+      \pgfmathsetmacro{\m}{(\n+\s)/2}\pgfmathsetmacro{\z}{sign(\s-\n)}
+      \draw[tok, rounded corners=\sekmeritko*1.3mm] (\m:\Rty) arc[start angle=\m, end angle=\n, radius=\sekmeritko*\Rty cm]
+        -- (\n:\Rtr) -- (\s:\Rtr) -- (\s:\Rty) arc[start angle=\s, end angle=\m, radius=\sekmeritko*\Rty cm];
+      \draw[sip] (\m:{\Rtr*cos(15)}) ++(\m-90*\z:0.02) -- ++(\m+90*\z:0.12);
+      \draw[sip] (\m+2*\z:\Rty) -- (\m-3*\z:\Rty);
+      \node[pol, fill=obrPolN] at (\n:{(\Rp+\Ryi)/2}) {N};
+      \node[pol, fill=obrPolS] at (\s:{(\Rp+\Ryi)/2}) {S};}
+    \node[popis] at (0,-\Rso-0.22) {\hhTxtHetero};
+  \end{scope}
+  % ---------- homopolarni: v rovine rezu same N, tok pokracuje osou rotoru ----------
+  \begin{scope}[shift={(5.0,0)}]
+    \hhZelezo
+    \foreach \n in {15,45,...,345}{
+      \hhPol{\n}{obrPolN}
+      \draw[sip] (\n:\Rty) -- (\n:\Rtr+0.09);
+      \draw[tok, line width=0.5pt, fill=obrZelezo] (\n:\Rty) circle[radius=0.085];
+      \fill[obrTok] (\n:\Rty) circle[radius=0.028];
+      \draw[tok, line width=0.5pt, fill=obrZelezo] (\n:\Rtr) circle[radius=0.085];
+      \draw[tok, line width=0.5pt] ($(\n:\Rtr)+(45:0.085)$) -- ++(225:0.17) ($(\n:\Rtr)+(135:0.085)$) -- ++(315:0.17);
+      \node[pol, fill=obrPolN] at (\n:{(\Rp+\Ryi)/2}) {N};}
+    \ifnum\hhPodelny=0 \node[popis] at (0,-\Rso-0.22) {\hhTxtHomo};\fi
+  \end{scope}
+  % ---------- podelny rez homopolarnim: smycka pres dve roviny ----------
+  \ifnum\hhPodelny=1
+  \begin{scope}[shift={(7.75,0)}]
+    \def\hhB{0.52}\def\hhL{1.56}% delka polu, celkova delka
+    \foreach \z in {1,-1}{
+      \begin{scope}[yscale=\z]
+        \fill[obrPolN] (0,\Rp) rectangle (\hhB,\Ryi);
+        \fill[obrPolS] (\hhL-\hhB,\Rp) rectangle (\hhL,\Ryi);
+        \fill[obrZelezo] (0,\Ryi) rectangle (\hhL,\Rso) (0,\Rh) rectangle (\hhL,\Rr);
+        \draw[obrys] (0,\Rp) -- (\hhB,\Rp) -- (\hhB,\Ryi) -- (\hhL-\hhB,\Ryi) -- (\hhL-\hhB,\Rp) -- (\hhL,\Rp) -- (\hhL,\Rso) -- (0,\Rso) -- cycle;
+        \draw[obrys] (0,\Rh) rectangle (\hhL,\Rr);
+        \draw[tok, rounded corners=\sekmeritko*1.3mm] (\hhL/2,\Rty) -- (\hhB/2,\Rty) -- (\hhB/2,\Rtr) -- (\hhL-\hhB/2,\Rtr) -- (\hhL-\hhB/2,\Rty) -- (\hhL/2,\Rty);
+        \draw[sip] (\hhL/2-0.02,\Rtr) -- (\hhL/2+0.11,\Rtr);
+        \draw[sip] (\hhL/2+0.02,\Rty) -- (\hhL/2-0.11,\Rty);
+      \end{scope}
+      \node[pol, fill=obrPolN] at (\hhB/2,{\z*(\Rp+\Ryi)/2}) {N};
+      \node[pol, fill=obrPolS] at (\hhL-\hhB/2,{\z*(\Rp+\Ryi)/2}) {S};}
+    \draw[obrPomocna, line width=0.3pt, dash pattern=on 4pt off 1.5pt on 0.6pt off 1.5pt] (-0.15,0) -- (\hhL+0.15,0);
+    \node[popis] at ({(\hhL-2.75-\Rso)/2},-\Rso-0.22) {\hhTxtHomo};
+  \end{scope}
+  \fi
+\end{tikzpicture}%
+\endgroup

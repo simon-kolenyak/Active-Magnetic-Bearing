@@ -69,6 +69,10 @@ KATEGORIE = [
              'Ložisko je vektorové PDF z generátoru \\verb|lozisko3d.py| (rozměry, kamera, světlo i barvy modelu se '
              'mění tam); \\verb|lozisko3d.tex| ho vloží a přidá popisky v TikZu písmem dokumentu. '
              'Kopírujte vždy oba soubory, \\verb|.tex| ručně neupravujte.'),
+            ('hetero_homo', 'Heteropolární a homopolární uspořádání',
+             'Vlevo se póly N a S střídají po obvodu a tok se uzavírá v rovině řezu. Vpravo jsou v rovině řezu '
+             'jen póly N, tok pokračuje osou rotoru do druhé roviny s póly S (podélný řez). '
+             'Podélný řez skryje \\verb|\\hhPodelny{0}|.'),
         ],
         'meritka': [(0.6, {}), (0.8, {}), (1.0, {})],
         'doporucene': 1,
@@ -78,6 +82,7 @@ KATEGORIE = [
             'vysec_rotor': {'meritka': [(0.8, {}), (1.0, {}), (1.2, {})], 'doporucene': 1},
             'vysec_stator': {'meritka': [(0.8, {}), (1.0, {}), (1.2, {})], 'doporucene': 1},
             'lozisko3d': {'meritka': [(0.7, {}), (0.85, {}), (1.0, {})], 'doporucene': 2},
+            'hetero_homo': {'meritka': [(0.8, {}), (0.9, {}), (1.0, {})], 'doporucene': 2},
         },
     },
     {
@@ -142,6 +147,8 @@ POPISY_BAREV = {
     'obrFazeB': 'popisky fáze B',
     'obrFazeC': 'popisky fáze C',
     'obrPsi': 'spřažený tok ψ',
+    'obrPolN': 'severní pól (tok jde do rotoru)',
+    'obrPolS': 'jižní pól (tok jde z rotoru)',
 }
 POPISY_VOLEB = {
     'sekmeritko': 'měřítko geometrie (písmo a tloušťky čar se nemění)',
@@ -149,6 +156,9 @@ POPISY_VOLEB = {
     'vysfont': 'velikost písma popisků [pt]',
     'podbarveni': 'sytost podbarvení úseků [%]',
     'lozPopisky': 'popisky: 1 = zobrazit, 0 = skrýt',
+    'hhPodelny': 'podélný řez u homopolárního: 1 = zobrazit, 0 = skrýt',
+    'hhTxtHetero': 'text pod levou částí',
+    'hhTxtHomo': 'text pod pravou částí',
     'lozTxtStator': 'text popisku statoru',
     'lozTxtVinuti': 'text popisku vinutí',
     'lozTxtRotor': 'text popisku rotoru',
