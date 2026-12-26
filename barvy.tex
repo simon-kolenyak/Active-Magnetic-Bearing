@@ -8,21 +8,25 @@
 
 % --- Spolecne barvy
 \colorlet{obrCara}{black}                   % hlavni cary a text
-                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, aml_sit, lozisko_vysec, vysec_rotor, vysec_stator, lozisko3d, jadro8, prbs
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, aml_sit, lozisko_vysec, vysec_rotor, vysec_stator, lozisko3d, hetero_homo, jadro8, prbs
 \colorlet{obrZelezo}{black!8}               % vypln zeleza / magnetickeho obvodu
-                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, vysec_rotor, vysec_stator, jadro8
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, vysec_rotor, vysec_stator, hetero_homo, jadro8
 \colorlet{obrPort}{blue!18!white!80!blue}   % porty (plochy vstupu/vystupu toku)
                                             %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri
 \colorlet{obrPopisPortu}{blue!60!black}     % popisky portu
                                             %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri
 \colorlet{obrTok}{red!75!black}             % magneticky tok: sipky a popisky
-                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, aml_sit, jadro8
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri, aml_sit, hetero_homo, jadro8
 \colorlet{obrSilocara}{obrTok!60}           % silocary
                                             %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, uzel_tri
 \colorlet{obrPomocna}{black!50}             % pomocne a odkazove cary
-                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, vysec_rotor, vysec_stator, jadro8
+                                            %   pouziva: usek_konstantni, usek_linearni, vysec_radialni, vysec_obvodova, prechod_obdelnik, prechod_vysec, drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, vysec_rotor, vysec_stator, hetero_homo, jadro8
 \colorlet{obrPozadi}{white}                 % pozadi: drazky, vyrezy, vypln soucastek
                                             %   pouziva: drazka_typ1, drazka_typ2, drazka_typ3, drazka_typ4, drazka_typ5, drazka_typ6, aml_sit, vysec_rotor, vysec_stator
+\colorlet{obrPolN}{red!28}                  % severni pol (tok jde do rotoru)
+                                            %   pouziva: hetero_homo
+\colorlet{obrPolS}{blue!25}                 % jizni pol (tok jde z rotoru)
+                                            %   pouziva: hetero_homo
 
 % --- Lozisko (useky reluktancni site, faze)
 \colorlet{obrObrys}{black!60}               % obrysy useku

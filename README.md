@@ -1,6 +1,6 @@
 # TikZ obrázky – magnetické obvody a AML
 
-Sbírka 20 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
+Sbírka 21 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
 Každý obrázek je **jediný `.tex` soubor**, který stačí zkopírovat a vložit přes `\input`. Nic dalšího se instalovat nemusí.
 (Výjimkou je 3D ložisko: to má vedle `.tex` ještě vektorové `.pdf` a kopírují se oba.)
 
@@ -68,12 +68,12 @@ Celou paletu s výchozími hodnotami najdete v [`barvy.tex`](barvy.tex) – zkop
 | | Barva | Výchozí | Význam | Obrázky |
 |---|---|---|---|---|
 | ![](dokumentace/barvy/obrCara.svg) | `obrCara` | `black` | hlavní čáry a text | všechny |
-| ![](dokumentace/barvy/obrZelezo.svg) | `obrZelezo` | `black!8` | výplň železa / magnetického obvodu | 16 obrázků |
+| ![](dokumentace/barvy/obrZelezo.svg) | `obrZelezo` | `black!8` | výplň železa / magnetického obvodu | 17 obrázků |
 | ![](dokumentace/barvy/obrPort.svg) | `obrPort` | `blue!18!white!80!blue` | porty (plochy vstupu/výstupu toku) | 7 obrázků |
 | ![](dokumentace/barvy/obrPopisPortu.svg) | `obrPopisPortu` | `blue!60!black` | popisky portů | 7 obrázků |
-| ![](dokumentace/barvy/obrTok.svg) | `obrTok` | `red!75!black` | magnetický tok: šipky a popisky | 9 obrázků |
+| ![](dokumentace/barvy/obrTok.svg) | `obrTok` | `red!75!black` | magnetický tok: šipky a popisky | 10 obrázků |
 | ![](dokumentace/barvy/obrSilocara.svg) | `obrSilocara` | `obrTok!60` | silokřivky (výchozí: odvozeno z obrTok) | 7 obrázků |
-| ![](dokumentace/barvy/obrPomocna.svg) | `obrPomocna` | `black!50` | pomocné a odkazové čáry | 15 obrázků |
+| ![](dokumentace/barvy/obrPomocna.svg) | `obrPomocna` | `black!50` | pomocné a odkazové čáry | 16 obrázků |
 | ![](dokumentace/barvy/obrPozadi.svg) | `obrPozadi` | `white` | pozadí: drážky, výřezy, výplň součástek | 9 obrázků |
 | ![](dokumentace/barvy/obrObrys.svg) | `obrObrys` | `black!60` | obrysy úseků | aml_sit, lozisko_vysec |
 | ![](dokumentace/barvy/obrUsek3.svg) | `obrUsek3` | `HTML E8A0B8` | úsek 3 (uzel Y) / fáze A | aml_sit, lozisko_vysec |
@@ -91,6 +91,8 @@ Celou paletu s výchozími hodnotami najdete v [`barvy.tex`](barvy.tex) – zkop
 | ![](dokumentace/barvy/obrUsek2.svg) | `obrUsek2` | `HTML 91BFED` | úsek 2 (zub) | lozisko_vysec |
 | ![](dokumentace/barvy/obrUsek6.svg) | `obrUsek6` | `HTML EAA48D` | úsek 6 | lozisko_vysec |
 | ![](dokumentace/barvy/obrMezera.svg) | `obrMezera` | `HTML D3D1CB` | vzduchová mezera | lozisko_vysec |
+| ![](dokumentace/barvy/obrPolN.svg) | `obrPolN` | `red!28` | severní pól (tok jde do rotoru) | hetero_homo |
+| ![](dokumentace/barvy/obrPolS.svg) | `obrPolS` | `blue!25` | jižní pól (tok jde z rotoru) | hetero_homo |
 
 ## Galerie
 
@@ -144,6 +146,7 @@ Geometrie a reluktanční síť dvanáctipólového radiálního AML.
 <tr>
 <td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/vysec_stator"><img src="obrazky/lozisko/vysec_stator/nahled.png" width="240"></a><br><a href="obrazky/lozisko/vysec_stator"><b>Geometrie výseče – stator</b></a><br><code>vysec_stator.tex</code></td>
 <td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/lozisko3d"><img src="obrazky/lozisko/lozisko3d/nahled.png" width="240"></a><br><a href="obrazky/lozisko/lozisko3d"><b>Radiální AML ve 3D</b></a><br><code>lozisko3d.tex</code></td>
+<td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/hetero_homo"><img src="obrazky/lozisko/hetero_homo/nahled.png" width="240"></a><br><a href="obrazky/lozisko/hetero_homo"><b>Heteropolární a homopolární uspořádání</b></a><br><code>hetero_homo.tex</code></td>
 </tr>
 </table>
 
