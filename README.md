@@ -1,7 +1,8 @@
 # TikZ obrázky – magnetické obvody a AML
 
-Sbírka 19 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
+Sbírka 20 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
 Každý obrázek je **jediný `.tex` soubor**, který stačí zkopírovat a vložit přes `\input`. Nic dalšího se instalovat nemusí.
+(Výjimkou je 3D ložisko: to má vedle `.tex` ještě vektorové `.pdf` a kopírují se oba.)
 
 ## Rychlý start
 
@@ -142,6 +143,7 @@ Geometrie a reluktanční síť dvanáctipólového radiálního AML.
 </tr>
 <tr>
 <td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/vysec_stator"><img src="obrazky/lozisko/vysec_stator/nahled.png" width="240"></a><br><a href="obrazky/lozisko/vysec_stator"><b>Geometrie výseče – stator</b></a><br><code>vysec_stator.tex</code></td>
+<td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/lozisko3d"><img src="obrazky/lozisko/lozisko3d/nahled.png" width="240"></a><br><a href="obrazky/lozisko/lozisko3d"><b>Radiální AML ve 3D</b></a><br><code>lozisko3d.tex</code></td>
 </tr>
 </table>
 

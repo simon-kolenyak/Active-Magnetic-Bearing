@@ -12,5 +12,6 @@ Všechny obrázky v jedné mřížce: [`ukazka_lozisko.tex`](ukazka_lozisko.tex)
 </tr>
 <tr>
 <td align="center" valign="bottom" width="33%"><a href="vysec_stator"><img src="vysec_stator/nahled.png" width="240"></a><br><a href="vysec_stator"><b>Geometrie výseče – stator</b></a><br><code>vysec_stator.tex</code></td>
+<td align="center" valign="bottom" width="33%"><a href="lozisko3d"><img src="lozisko3d/nahled.png" width="240"></a><br><a href="lozisko3d"><b>Radiální AML ve 3D</b></a><br><code>lozisko3d.tex</code></td>
 </tr>
 </table>

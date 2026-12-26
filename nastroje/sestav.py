@@ -82,6 +82,16 @@ def polozky():
             }
 
 
+GENEROVANE = {'nahled.png', 'meritka.png', 'ukazka.tex', 'ukazka.pdf', 'README.md'}
+
+
+def prilohy(p):
+    """Soubory, ktere obrazek potrebuje vedle sveho .tex (napr. vektorove PDF)."""
+    return sorted(f.name for f in p['slozka'].iterdir()
+                  if f.is_file() and f.name not in GENEROVANE and f != p['soubor']
+                  and f.suffix not in ('.py', '.aux', '.log'))
+
+
 def telo(path):
     radky = path.read_text(encoding='utf-8').splitlines(keepends=True)
     i = 0
@@ -166,7 +176,8 @@ def hlavicka(p):
     for l in textwrap.wrap(bez_tex(p['popis']), 74):
         r.append(f'%  {l}')
     r += [CARA2,
-          '%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)',
+          ('%  POUZITI  (zkopirujte tento soubor a ' + ', '.join(prilohy(p)) + ' vedle sveho .tex)'
+           if prilohy(p) else '%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)'),
           '%    Preambule:  \\usepackage{tikz}',
           '%                \\usetikzlibrary{arrows.meta,calc}',
           '%    Text:       \\begin{figure}[htbp]',
@@ -178,7 +189,7 @@ def hlavicka(p):
           '%  VOLBY  (\\def pred \\input; uvnitr figure plati jen pro tento obrazek)']
     for k, v, popis in volby_z(t):
         d = '\\def\\' + k + '{' + v + '}'
-        r.append(f'%    {d:<34}{popis}')
+        r.append(f'%    {d:<34}{popis}' if len(d) < 34 else f'%    {d} {popis}')
     doporuc = p['meritka'][p['doporucene']]
     extra = ''.join(f'\\def\\{k}{{{v}}}' for k, v in doporuc[1].items())
     r.append(f'%    napr. \\def\\sekmeritko{{{fmt_m(doporuc[0])}}}{extra}')
@@ -325,7 +336,7 @@ def preloz_soubor(path):
     with tempfile.TemporaryDirectory() as d0:
         # kopie slozky do docasneho adresare: cesta k repu muze obsahovat diakritiku (Windows + pdflatex)
         d = Path(d0) / 'src'
-        shutil.copytree(path.parent, d, ignore=shutil.ignore_patterns('*.png', '*.pdf', '*.md'))
+        shutil.copytree(path.parent, d, ignore=shutil.ignore_patterns(*(GENEROVANE - {'ukazka.tex'}), 'ukazka_*.pdf', '*.py'))
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', path.name],
                            cwd=d, capture_output=True, text=True, encoding='latin-1')
         if r.returncode != 0:
@@ -341,6 +352,8 @@ def nahledy(p):
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         shutil.copy(p['soubor'], d / 'obr.tex')   # cesta k repu muze obsahovat diakritiku
+        for f in prilohy(p):
+            shutil.copy(p['slozka'] / f, d / f)
         src = 'obr'
         m, v = p['meritka'][p['doporucene']]
         pdf = preloz(DOC % (PREAMBULE_MIN, f'{{\\def\\sekmeritko{{{fmt_m(m)}}}{defs(v)}\\input{{{src}}}}}'), d, 'nahled')
@@ -433,6 +446,9 @@ def readme_obrazek(p, hx):
     m, v = p['meritka'][p['doporucene']]
     vol = '\n'.join(f'| `\\def\\{k}{{{val}}}` | {cz_v(k, popis)} |' for k, val, popis in volby_z(t))
     dop = f'\\def\\sekmeritko{{{fmt_m(m)}}}' + defs(v)
+    pril = prilohy(p)
+    kopie = (f'Zkopírujte [`{j}.tex`]({j}.tex) ' + ''.join(f'a [`{f}`]({f}) ' for f in pril)
+             + ('(oba soubory vždy spolu) ' if pril else '') + 'vedle svého dokumentu (nebo do složky `obrazky/`).')
     txt = f'''# {p["nazev"]}
 
 {md(p["popis"])}
@@ -441,7 +457,7 @@ def readme_obrazek(p, hx):
 
 ## Použití
 
-1. Zkopírujte [`{j}.tex`]({j}.tex) vedle svého dokumentu (nebo do složky `obrazky/`).
+1. {kopie}
 2. Do preambule přidejte (pokud tam ještě není):
 
    ```latex

@@ -64,6 +64,11 @@ KATEGORIE = [
              'Osy $y$, $y\'$, úhel $\\beta$, středy $O$ a $S_j$, poloměry a úhly $\\varphi_s$, $\\varphi_t$.'),
             ('vysec_stator', 'Geometrie výseče – stator',
              'Detail statoru: body $P_0$ až $P_3$, $S_d$, $R_s$, $x_c$, most $h_j$, oblouky kolem $S_j$.'),
+            ('lozisko3d', 'Radiální AML ve 3D',
+             'Celé ložisko v pohledu zepředu-shora: stator s 12 drážkami, cívky, rotor a hřídel, s popisky. '
+             'Ložisko je vektorové PDF z generátoru \\verb|lozisko3d.py| (rozměry, kamera, světlo i barvy modelu se '
+             'mění tam); \\verb|lozisko3d.tex| ho vloží a přidá popisky v TikZu písmem dokumentu. '
+             'Kopírujte vždy oba soubory, \\verb|.tex| ručně neupravujte.'),
         ],
         'meritka': [(0.6, {}), (0.8, {}), (1.0, {})],
         'doporucene': 1,
@@ -72,6 +77,7 @@ KATEGORIE = [
                         'doporucene': 1},
             'vysec_rotor': {'meritka': [(0.8, {}), (1.0, {}), (1.2, {})], 'doporucene': 1},
             'vysec_stator': {'meritka': [(0.8, {}), (1.0, {}), (1.2, {})], 'doporucene': 1},
+            'lozisko3d': {'meritka': [(0.7, {}), (0.85, {}), (1.0, {})], 'doporucene': 2},
         },
     },
     {
@@ -142,4 +148,10 @@ POPISY_VOLEB = {
     'sekPolohy': 'relativní polohy silokřivek na portech (čísla 0…1)',
     'vysfont': 'velikost písma popisků [pt]',
     'podbarveni': 'sytost podbarvení úseků [%]',
+    'lozPopisky': 'popisky: 1 = zobrazit, 0 = skrýt',
+    'lozTxtStator': 'text popisku statoru',
+    'lozTxtVinuti': 'text popisku vinutí',
+    'lozTxtMezera': 'text popisku vzduchové mezery',
+    'lozTxtRotor': 'text popisku rotoru',
+    'lozTxtHridel': 'text popisku hřídele',
 }
