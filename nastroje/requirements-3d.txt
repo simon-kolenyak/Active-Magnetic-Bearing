@@ -1,0 +1,9 @@
+# Balicky pro skripty 3D modelu (obrazky/<kategorie>/<jmeno>/<jmeno>.py).
+# Pevne verze, aby model vysel na GitHubu i lokalne stejne.
+numpy==2.5.3
+scipy==1.18.1
+networkx==3.7
+shapely==2.2.0
+trimesh==5.2.6
+mapbox_earcut==2.1.0
+pycairo==1.29.2

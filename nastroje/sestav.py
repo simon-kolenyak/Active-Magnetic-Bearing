@@ -139,6 +139,11 @@ def fmt_m(m):
     return f'{m:g}'
 
 
+# Bez casu, nahodneho ID a cest v PDF: stejny vstup da pokazde stejny soubor, takze git
+# ukaze jen obrazky, ktere se opravdu zmenily.
+BEZ_CASU = '\\pdfinfoomitdate=1 \\pdftrailerid{}\\pdfsuppressptexinfo=-1 '
+
+
 def preloz(tex, adresar, jmeno='doc'):
     (adresar / f'{jmeno}.tex').write_text(tex, encoding='utf-8')
     for _ in range(1):
@@ -337,6 +342,8 @@ def preloz_soubor(path):
         # kopie slozky do docasneho adresare: cesta k repu muze obsahovat diakritiku (Windows + pdflatex)
         d = Path(d0) / 'src'
         shutil.copytree(path.parent, d, ignore=shutil.ignore_patterns(*(GENEROVANE - {'ukazka.tex'}), 'ukazka_*.pdf', '*.py'))
+        kopie = d / path.name
+        kopie.write_text(BEZ_CASU + kopie.read_text(encoding='utf-8'), encoding='utf-8')
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', path.name],
                            cwd=d, capture_output=True, text=True, encoding='latin-1')
         if r.returncode != 0:

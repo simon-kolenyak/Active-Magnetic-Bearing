@@ -9,6 +9,7 @@ Postup: 2D prurez -> vytazeni do 3D -> promitnuti -> odriznuti zakrytych casti -
   lozisko3d.tex  obalka pro LaTeX: vlozi PDF a pres nej nakresli popisky v TikZu
                  (pismo dokumentu, \\sekmeritko, volby popisku). Rucne neupravovat.
 """
+import hashlib
 from pathlib import Path
 
 import cairo
@@ -347,6 +348,11 @@ def uloz_pdf(plochy, vp, vh):
     pdf.finish()
 
 
+def otisk():
+    """Otisk tohoto skriptu; podle nej GitHub pozna, jestli je treba model prepocitat."""
+    return hashlib.sha256(Path(__file__).read_bytes().replace(b"\r", b"")).hexdigest()[:12]
+
+
 def rad(kod, popis):
     return kod.ljust(52) + popis
 
@@ -369,6 +375,7 @@ def uloz_tex(plochy, P):
     for prom, text, *_ in POPISKY:
         r.append(rad("\\providecommand{\\" + prom + "}{" + text + "}%", "text popisku"))
     r += ["% vygenerovano skriptem lozisko3d.py -- rucne neupravovat",
+          f"% otisk skriptu: {otisk()}",
           "% lozisko samotne je vektorove lozisko3d.pdf; hleda se ve slozce tohoto souboru",
           "\\ifdefined\\CurrentFilePath\\edef\\lozDir{\\ifx\\CurrentFilePath\\empty\\else\\CurrentFilePath/\\fi}"
           "\\else\\def\\lozDir{}\\fi",

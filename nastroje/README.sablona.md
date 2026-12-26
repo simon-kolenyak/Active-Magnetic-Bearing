@@ -80,15 +80,17 @@ Celou paletu s výchozími hodnotami najdete v [`barvy.tex`](barvy.tex) – zkop
 {{STROM}}
 │   └── <kategorie>/ukazka_<kategorie>.tex   ← mřížka všech obrázků kategorie
 ├── dokumentace/barvy/        ← vzorky barev pro README
+├── .github/workflows/obrazky.yml   ← po pushi vše překreslí GitHub
 └── nastroje/
     ├── katalog.py            ← názvy, popisy, měřítka náhledů
     ├── sestav.py             ← generuje hlavičky, ukázky, náhledy a README
-    └── kontrola-github.yml   ← GitHub Actions: přesuňte do .github/workflows/
+    └── requirements-3d.txt   ← balíčky pro 3D modely
 ```
 
 ## Úpravy a nové obrázky
 
-Náhledy, ukázky, hlavičky souborů i všechna README se generují skriptem (potřebuje `pdflatex` a `pdftoppm`):
+Náhledy, ukázky, hlavičky souborů i všechna README se generují skriptem. Po každém pushi do `main` ho spustí GitHub
+(`.github/workflows/obrazky.yml`) a výsledek sám commitne; pak stačí `git pull`. Lokálně (potřebuje `pdflatex` a `pdftoppm`):
 
 ```bash
 python3 nastroje/sestav.py              # vše
@@ -96,9 +98,9 @@ python3 nastroje/sestav.py --kontrola   # jen ověří, že se vše přeloží
 ```
 
 Nový obrázek: vložte `obrazky/<kategorie>/<jmeno>/<jmeno>.tex` (tělo začíná `\begingroup` a barvami přes
-`\obrBarva{obrJmeno}{výchozí}`, viz existující soubory) a spusťte skript. Obrázek i novou kategorii najde sám;
+`\obrBarva{obrJmeno}{výchozí}`, viz existující soubory) a pushněte ho. Obrázek i novou kategorii najde sám;
 hezčí název, popis a měřítka náhledu doplníte řádkem v `nastroje/katalog.py`.
 Hlavičku souboru (komentáře nahoře) i všechna `README.md` skript přepisuje – needitujte je ručně.
 
-Automatická kontrola na GitHubu: přesuňte `nastroje/kontrola-github.yml` do `.github/workflows/kontrola.yml`;
-při každém pushi se pak ověří, že se všechny ukázky přeloží.
+3D model: změňte jeho skript (např. `obrazky/lozisko/lozisko3d/lozisko3d.py`) a pushněte. GitHub ho přepočítá, jen když
+se skript opravdu změnil. Lokálně: `pip install -r nastroje/requirements-3d.txt`, spustit skript a pak `sestav.py`.
