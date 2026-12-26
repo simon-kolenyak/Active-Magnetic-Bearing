@@ -85,6 +85,19 @@ KATEGORIE = [
         'meritka': [(0.4, {}), (0.55, {}), (0.8, {})],
         'doporucene': 1,
     },
+    {
+        'slozka': 'schemata',
+        'nazev': 'Bloková schémata',
+        'popis': 'Bloková a signálová schémata k identifikaci a řízení.',
+        'obrazky': [
+            ('prbs', 'Generátor PRBS',
+             'Lineární zpětnovazební posuvný registr: $n$ zpožďovacích členů $z^{-1}$, odbočky $x_1$ až $x_n$ '
+             's koeficienty $a_1$ až $a_n$, součet modulo 2 a výstup $u(k)$. Bloky mají pevnou velikost, '
+             'proto nejděte pod \\verb|\\sekmeritko{0.8}|.'),
+        ],
+        'meritka': [(0.8, {}), (0.9, {}), (1.0, {})],
+        'doporucene': 2,
+    },
 ]
 
 # Skupinove ukazky (mrizky jako v praci): slozka -> (sirka podobrazku, sloupcu, seznam (jmeno, titulek))

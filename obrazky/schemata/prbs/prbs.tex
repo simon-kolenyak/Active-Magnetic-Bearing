@@ -1,0 +1,71 @@
+% ============================================================================
+%  Generator PRBS
+%  Linearni zpetnovazebni posuvny registr: n zpozdovacich clenu z^{-1},
+%  odbocky x_1 az x_n s koeficienty a_1 az a_n, soucet modulo 2 a vystup
+%  u(k). Bloky maji pevnou velikost, proto nejdete pod \sekmeritko{0.8}.
+% ----------------------------------------------------------------------------
+%  POUZITI  (staci zkopirovat tento soubor vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{prbs}      % ve slozce: \input{obrazky/prbs}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    napr. \def\sekmeritko{1}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   hlavni cary a text
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+\providecommand*\obrBarvaHTML[2]{\ifcsname\string\color@#1\endcsname\else\definecolor{#1}{HTML}{#2}\fi}%
+\obrBarva{obrCara}{black}%                         hlavni cary a text
+\catcode45=12\relax%
+\providecommand{\sekmeritko}{1}%                   meritko geometrie (pismo a tloustky car se nemeni)
+\begin{tikzpicture}[
+    color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm,
+    >=Latex, font=\small,
+    blok/.style={draw, minimum size=8mm, inner sep=0pt},
+    zisk/.style={draw, circle, minimum size=7mm, inner sep=0pt},
+    soucet/.style={draw, circle, minimum size=7mm, inner sep=0pt},
+    uzel/.style={circle, fill, minimum size=1.2mm, inner sep=0pt}
+]
+    % posuvny registr
+    \node[blok] (r1) at (0,0)   {$z^{-1}$};
+    \node[blok] (r2) at (2.2,0) {$z^{-1}$};
+    \node       (td) at (4.4,0) {$\cdots$};
+    \node[blok] (rn) at (5.9,0) {$z^{-1}$};
+    % odbocky
+    \node[uzel, label=above:$x_1$] (o1) at (1.1,0) {};
+    \node[uzel, label=above:$x_2$] (o2) at (3.3,0) {};
+    \node[uzel, label=above:$x_n$] (on) at (7.0,0) {};
+    \draw[->] (r1) -- (r2);
+    \draw[->] (r2) -- (td);
+    \draw[->] (td) -- (rn);
+    \draw[->] (rn) -- (8.0,0) node[right] {$u(k)$};
+    % zpetnovazebni koeficienty
+    \node[zisk] (a1) at (1.1,-1.1) {$a_1$};
+    \node[zisk] (a2) at (3.3,-1.1) {$a_2$};
+    \node[zisk] (an) at (7.0,-1.1) {$a_n$};
+    % scitani modulo 2
+    \node[soucet] (s1) at (1.1,-2.2) {$\oplus$};
+    \node[soucet] (s2) at (3.3,-2.2) {$\oplus$};
+    \node         (sd) at (4.4,-2.2) {$\cdots$};
+    \foreach \i in {1,2,n} \draw[->] (o\i) -- (a\i);
+    \foreach \i in {1,2}   \draw[->] (a\i) -- (s\i);
+    \draw[->] (an) |- (sd);
+    \draw[->] (sd) -- (s2);
+    \draw[->] (s2) -- (s1);
+    \draw[->] (s1) -| (-1.1,0) -- (r1);
+    % neviditelne zrcadlo popisku u(k): svisle cary jsou pak symetricke kolem stredu
+    \node[left] at (-2.1,0) {\phantom{$u(k)$}};
+\end{tikzpicture}%
+\endgroup

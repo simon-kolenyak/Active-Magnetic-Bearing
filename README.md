@@ -1,6 +1,6 @@
 # TikZ obrázky – magnetické obvody a AML
 
-Sbírka 18 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
+Sbírka 19 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
 Každý obrázek je **jediný `.tex` soubor**, který stačí zkopírovat a vložit přes `\input`. Nic dalšího se instalovat nemusí.
 
 ## Rychlý start
@@ -155,6 +155,16 @@ Jednoduché magnetické obvody s cívkami pro výklad.
 </tr>
 </table>
 
+### [Bloková schémata](obrazky/schemata)
+
+Bloková a signálová schémata k identifikaci a řízení.
+
+<table>
+<tr>
+<td align="center" valign="bottom" width="33%"><a href="obrazky/schemata/prbs"><img src="obrazky/schemata/prbs/nahled.png" width="240"></a><br><a href="obrazky/schemata/prbs"><b>Generátor PRBS</b></a><br><code>prbs.tex</code></td>
+</tr>
+</table>
+
 
 ## Struktura repozitáře
 
@@ -186,6 +196,12 @@ Jednoduché magnetické obvody s cívkami pro výklad.
 │   ├── priklady/
 │   │   ├── jadro8/
 │   │   │   ├── jadro8.tex      ← tento soubor zkopírujte
+│   │   │   ├── ukazka.tex / .pdf
+│   │   │   ├── nahled.png, meritka.png
+│   │   │   └── README.md
+│   ├── schemata/
+│   │   ├── prbs/
+│   │   │   ├── prbs.tex      ← tento soubor zkopírujte
 │   │   │   ├── ukazka.tex / .pdf
 │   │   │   ├── nahled.png, meritka.png
 │   │   │   └── README.md
