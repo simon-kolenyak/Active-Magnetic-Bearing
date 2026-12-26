@@ -34,15 +34,19 @@
     color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm,
     >=Latex, font=\small,
     blok/.style={draw, minimum size=8mm, inner sep=0pt},
+    % z^{-1} bez \scriptspace za exponentem, jinak je text v bloku posunuty doleva
+    zpozd/.style={blok, execute at end node={\kern-\scriptspace}},
     zisk/.style={draw, circle, minimum size=7mm, inner sep=0pt},
     soucet/.style={draw, circle, minimum size=7mm, inner sep=0pt},
-    uzel/.style={circle, fill, minimum size=1.2mm, inner sep=0pt}
+    uzel/.style={circle, fill, minimum size=1.2mm, inner sep=0pt},
+    % tecky: box symetricky kolem matematicke osy, aby stred uzlu lezel presne na care
+    tecky/.style={inner sep=0.3333em, execute at begin node={$\vcenter{\hbox{\rule{0pt}{2em}}}$}}
 ]
     % posuvny registr
-    \node[blok] (r1) at (0,0)   {$z^{-1}$};
-    \node[blok] (r2) at (2.2,0) {$z^{-1}$};
-    \node       (td) at (4.4,0) {$\cdots$};
-    \node[blok] (rn) at (5.9,0) {$z^{-1}$};
+    \node[zpozd] (r1) at (0,0)   {$z^{-1}$};
+    \node[zpozd] (r2) at (2.2,0) {$z^{-1}$};
+    \node[tecky] (td) at (4.4,0) {$\cdots$};
+    \node[zpozd] (rn) at (5.9,0) {$z^{-1}$};
     % odbocky
     \node[uzel, label=above:$x_1$] (o1) at (1.1,0) {};
     \node[uzel, label=above:$x_2$] (o2) at (3.3,0) {};
@@ -58,7 +62,7 @@
     % scitani modulo 2
     \node[soucet] (s1) at (1.1,-2.2) {$\oplus$};
     \node[soucet] (s2) at (3.3,-2.2) {$\oplus$};
-    \node         (sd) at (4.4,-2.2) {$\cdots$};
+    \node[tecky] (sd) at (4.4,-2.2) {$\cdots$};
     \foreach \i in {1,2,n} \draw[->] (o\i) -- (a\i);
     \foreach \i in {1,2}   \draw[->] (a\i) -- (s\i);
     \draw[->] (an) |- (sd);
