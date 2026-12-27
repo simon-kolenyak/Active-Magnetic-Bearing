@@ -69,6 +69,10 @@ KATEGORIE = [
              'Ložisko je vektorové PDF z generátoru \\verb|lozisko3d.py| (rozměry, kamera, světlo i barvy modelu se '
              'mění tam); \\verb|lozisko3d.tex| ho vloží a přidá popisky v TikZu písmem dokumentu. '
              'Kopírujte vždy oba soubory, \\verb|.tex| ručně neupravujte.'),
+            ('lozisko3d_predmag', 'Radiální AML ve 3D s předmagnetizačním vinutím',
+             'Stejné ložisko jako \\verb|lozisko3d|, navíc s šesti předmagnetizačními cívkami na statorovém jhu '
+             'a s výřezy po obvodu statoru, ve kterých cívky leží. Rozměry, kamera i barvy modelu se mění v generátoru '
+             '\\verb|lozisko3d_predmag.py|. Kopírujte vždy \\verb|.tex| i \\verb|.pdf|, \\verb|.tex| ručně neupravujte.'),
             ('hetero_homo', 'Heteropolární a homopolární uspořádání',
              'Vlevo se póly N a S střídají po obvodu a tok se uzavírá v rovině řezu. Vpravo jsou v rovině řezu '
              'jen póly N, tok pokračuje osou rotoru do druhé roviny s póly S (podélný řez). '
@@ -82,6 +86,7 @@ KATEGORIE = [
             'vysec_rotor': {'meritka': [(0.8, {}), (1.0, {}), (1.2, {})], 'doporucene': 1},
             'vysec_stator': {'meritka': [(0.8, {}), (1.0, {}), (1.2, {})], 'doporucene': 1},
             'lozisko3d': {'meritka': [(0.7, {}), (0.85, {}), (1.0, {})], 'doporucene': 2},
+            'lozisko3d_predmag': {'meritka': [(0.7, {}), (0.85, {}), (1.0, {})], 'doporucene': 2},
             'hetero_homo': {'meritka': [(0.8, {}), (0.9, {}), (1.0, {})], 'doporucene': 2},
         },
     },
@@ -161,6 +166,7 @@ POPISY_VOLEB = {
     'hhTxtHomo': 'text pod pravou částí',
     'lozTxtStator': 'text popisku statoru',
     'lozTxtVinuti': 'text popisku vinutí',
+    'lozTxtPredmag': 'text popisku předmagnetizačního vinutí',
     'lozTxtRotor': 'text popisku rotoru',
     'lozTxtHridel': 'text popisku hřídele',
 }

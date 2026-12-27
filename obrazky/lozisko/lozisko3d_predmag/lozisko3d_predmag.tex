@@ -1,0 +1,73 @@
+% ============================================================================
+%  Radialni AML ve 3D s predmagnetizacnim vinutim
+%  Stejne lozisko jako lozisko3d, navic s sesti predmagnetizacnimi civkami na
+%  statorovem jhu a s vyrezy po obvodu statoru, ve kterych civky lezi.
+%  Rozmery, kamera i barvy modelu se meni v generatoru lozisko3d_predmag.py.
+%  Kopirujte vzdy .tex i .pdf, .tex rucne neupravujte.
+% ----------------------------------------------------------------------------
+%  POUZITI  (zkopirujte tento soubor a lozisko3d_predmag.pdf vedle sveho .tex)
+%    Preambule:  \usepackage{tikz}
+%                \usetikzlibrary{arrows.meta,calc}
+%    Text:       \begin{figure}[htbp]
+%                  \centering
+%                  \input{lozisko3d_predmag}      % ve slozce: \input{obrazky/lozisko3d_predmag}
+%                  \caption{...}
+%                \end{figure}
+% ----------------------------------------------------------------------------
+%  VOLBY  (\def pred \input; uvnitr figure plati jen pro tento obrazek)
+%    \def\sekmeritko{1}                meritko geometrie (pismo a tloustky car se nemeni)
+%    \def\lozPopisky{1}                popisky: 1 = zobrazit, 0 = skryt
+%    \def\lozTxtStator{stator}         text popisku
+%    \def\lozTxtVinuti{řídicí vinutí}  text popisku
+%    \def\lozTxtPredmag{předmag. vinutí} text popisku
+%    \def\lozTxtRotor{rotor}           text popisku
+%    \def\lozTxtHridel{hřídel}         text popisku
+%    napr. \def\sekmeritko{1}
+% ----------------------------------------------------------------------------
+%  BARVY  (\colorlet{jmeno}{barva}  nebo  \definecolor{jmeno}{HTML}{RRGGBB})
+%    v preambuli               -> plati pro vsechny obrazky z teto sbirky
+%    uvnitr figure pred \input -> jen pro tento obrazek
+%    obrCara        black                   popisky a odkazove cary
+% ============================================================================
+\begingroup
+\ifcsname tikz@library@calc@loaded\endcsname\ifcsname tikz@library@arrows.meta@loaded\endcsname\else\def\obrChybi{}\fi\else\def\obrChybi{}\fi
+\ifdefined\obrChybi\errmessage{Obrazek potrebuje v preambuli: \string\usetikzlibrary{arrows.meta,calc}}\endgroup\expandafter\endinput\fi
+\providecommand*\obrBarva[2]{\ifcsname\string\color@#1\endcsname\else\colorlet{#1}{#2}\fi}%
+% --- barvy: \obrBarva{jmeno}{vychozi}; zmena viz hlavicka (barvy loziska jsou v lozisko3d_predmag.py)
+\obrBarva{obrCara}{black}%                          popisky a odkazove cary
+\catcode45=12\relax%
+\providecommand{\sekmeritko}{1}%                    meritko geometrie (pismo a tloustky car se nemeni)
+\providecommand{\lozPopisky}{1}%                    popisky: 1 = zobrazit, 0 = skryt
+\providecommand{\lozTxtStator}{stator}%             text popisku
+\providecommand{\lozTxtVinuti}{řídicí vinutí}%      text popisku
+\providecommand{\lozTxtPredmag}{předmag. vinutí}%   text popisku
+\providecommand{\lozTxtRotor}{rotor}%               text popisku
+\providecommand{\lozTxtHridel}{hřídel}%             text popisku
+% vygenerovano skriptem lozisko3d_predmag.py -- rucne neupravovat
+% otisk skriptu: 3a090135db13
+% lozisko samotne je vektorove lozisko3d_predmag.pdf; hleda se ve slozce tohoto souboru
+\ifdefined\CurrentFilePath\edef\lozDir{\ifx\CurrentFilePath\empty\else\CurrentFilePath/\fi}\else\def\lozDir{}\fi
+\begin{tikzpicture}[color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm,
+    popis/.style={font=\small, inner sep=2pt},
+    odkaz/.style={line width=0.4pt, obrCara}]
+  \node[anchor=south west, inner sep=0pt] at (0,0) {\includegraphics[scale=\sekmeritko]{\lozDir lozisko3d_predmag.pdf}};
+  \path (0,0) rectangle (6.786,7.200);
+\ifnum\lozPopisky=1
+  \node[popis, anchor=west] (tlozTxtStator) at (7.686,6.192) {\lozTxtStator};
+  \draw[odkaz] (tlozTxtStator.west) -- (5.433,5.717);
+  \fill (5.433,5.717) circle (1.1pt);
+  \node[popis, anchor=west] (tlozTxtVinuti) at (7.686,4.032) {\lozTxtVinuti};
+  \draw[odkaz] (tlozTxtVinuti.west) -- (4.607,3.604);
+  \fill (4.607,3.604) circle (1.1pt);
+  \node[popis, anchor=west] (tlozTxtPredmag) at (7.686,2.160) {\lozTxtPredmag};
+  \draw[odkaz] (tlozTxtPredmag.west) -- (5.424,2.958);
+  \fill (5.424,2.958) circle (1.1pt);
+  \node[popis, anchor=east] (tlozTxtRotor) at (-0.900,5.184) {\lozTxtRotor};
+  \draw[odkaz] (tlozTxtRotor.east) -- (2.568,4.406);
+  \fill (2.568,4.406) circle (1.1pt);
+  \node[popis, anchor=east] (tlozTxtHridel) at (-0.900,2.304) {\lozTxtHridel};
+  \draw[odkaz] (tlozTxtHridel.east) -- (2.371,3.132);
+  \fill (2.371,3.132) circle (1.1pt);
+\fi
+\end{tikzpicture}%
+\endgroup
