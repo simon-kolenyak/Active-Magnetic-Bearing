@@ -1,6 +1,6 @@
 # TikZ obrázky – magnetické obvody a AML
 
-Sbírka 21 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
+Sbírka 22 parametrických TikZ obrázků z diplomové práce *Identifikace parametrů aktivního magnetického ložiska* (VUT FEKT).
 Každý obrázek je **jediný `.tex` soubor**, který stačí zkopírovat a vložit přes `\input`. Nic dalšího se instalovat nemusí.
 (Výjimkou je 3D ložisko: to má vedle `.tex` ještě vektorové `.pdf` a kopírují se oba.)
 
@@ -146,6 +146,9 @@ Geometrie a reluktanční síť dvanáctipólového radiálního AML.
 <tr>
 <td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/vysec_stator"><img src="obrazky/lozisko/vysec_stator/nahled.png" width="240"></a><br><a href="obrazky/lozisko/vysec_stator"><b>Geometrie výseče – stator</b></a><br><code>vysec_stator.tex</code></td>
 <td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/lozisko3d"><img src="obrazky/lozisko/lozisko3d/nahled.png" width="240"></a><br><a href="obrazky/lozisko/lozisko3d"><b>Radiální AML ve 3D</b></a><br><code>lozisko3d.tex</code></td>
+<td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/lozisko3d_predmag"><img src="obrazky/lozisko/lozisko3d_predmag/nahled.png" width="240"></a><br><a href="obrazky/lozisko/lozisko3d_predmag"><b>Radiální AML ve 3D s předmagnetizačním vinutím</b></a><br><code>lozisko3d_predmag.tex</code></td>
+</tr>
+<tr>
 <td align="center" valign="bottom" width="33%"><a href="obrazky/lozisko/hetero_homo"><img src="obrazky/lozisko/hetero_homo/nahled.png" width="240"></a><br><a href="obrazky/lozisko/hetero_homo"><b>Heteropolární a homopolární uspořádání</b></a><br><code>hetero_homo.tex</code></td>
 </tr>
 </table>
