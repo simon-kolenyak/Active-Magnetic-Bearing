@@ -394,7 +394,10 @@ def uloz_tex(plochy, P):
         r.append(f"  \\node[popis, anchor={kotva}] (t{prom}) at ({tx:.3f},{vyska * VYSKA_CM:.3f}) {{\\{prom}}};")
         r.append(f"  \\draw[odkaz] (t{prom}.{kotva}) -- ({bx:.3f},{by:.3f});")
         r.append(f"  \\fill ({bx:.3f},{by:.3f}) circle (1.1pt);")
-    r += ["\\fi", "\\end{tikzpicture}%", "\\endgroup", ""]
+    # symetricke okraje: stred obrazku = stred loziska, i kdyz jsou popisky na stranach ruzne siroke
+    r += ["  \\path let \\p1=(current bounding box.south west), \\p2=(current bounding box.north east),",
+          f"    \\p3=({sirka / 2:.3f},0), \\n1={{max(\\x3-\\x1,\\x2-\\x3)}} in (\\x3-\\n1,\\y1) (\\x3+\\n1,\\y2);",
+          "\\fi", "\\end{tikzpicture}%", "\\endgroup", ""]
     SOUBOR_TEX.write_text("\n".join(r), encoding="utf-8")
 
 

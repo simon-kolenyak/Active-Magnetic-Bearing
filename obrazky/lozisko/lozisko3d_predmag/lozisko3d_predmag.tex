@@ -51,7 +51,7 @@
 \providecommand{\lozTxtRotor}{rotor}%               text popisku
 \providecommand{\lozTxtHridel}{hřídel}%             text popisku
 % vygenerovano skriptem lozisko3d_predmag.py -- rucne neupravovat
-% otisk skriptu: 3a090135db13
+% otisk skriptu: 93b5f255112f
 % lozisko samotne je vektorove lozisko3d_predmag.pdf; hleda se ve slozce tohoto souboru
 \ifdefined\CurrentFilePath\edef\lozDir{\ifx\CurrentFilePath\empty\else\CurrentFilePath/\fi}\else\def\lozDir{}\fi
 \begin{tikzpicture}[color=obrCara, x=\sekmeritko cm, y=\sekmeritko cm,
@@ -75,6 +75,8 @@
   \node[popis, anchor=east] (tlozTxtHridel) at (-0.900,2.304) {\lozTxtHridel};
   \draw[odkaz] (tlozTxtHridel.east) -- (2.371,3.132);
   \fill (2.371,3.132) circle (1.1pt);
+  \path let \p1=(current bounding box.south west), \p2=(current bounding box.north east),
+    \p3=(3.393,0), \n1={max(\x3-\x1,\x2-\x3)} in (\x3-\n1,\y1) (\x3+\n1,\y2);
 \fi
 \end{tikzpicture}%
 \endgroup
