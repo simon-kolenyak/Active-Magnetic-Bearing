@@ -13,7 +13,7 @@ from pathlib import Path
 
 KOREN = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from katalog import KATEGORIE, SKUPINY, POPISY_BAREV, POPISY_VOLEB  # noqa: E402
+from katalog import KATEGORIE, SKUPINY, POPISY_BAREV, POPISY_MODELU, POPISY_VOLEB  # noqa: E402
 
 OBR = KOREN / 'obrazky'
 DPI_NAHLED = 200
@@ -105,6 +105,21 @@ def barvy_z(text):
     for m in re.finditer(r'^\\obrBarva(HTML)?\{(\w+)\}\{([^}]*)\}%\s*(.*)$', text, re.M):
         html, jmeno, vych, popis = m.groups()
         out.append((jmeno, ('HTML:' if html else '') + vych, popis.strip()))
+    return out
+
+
+def barvy_modelu(p):
+    """Barvy 3D modelu ze skriptu <jmeno>.py (radky B_NECO, ... = "#rrggbb", ...). V PDF jsou
+    pevne, z LaTeXu menit nejdou. -> [(promenna, 'RRGGBB', popis)]"""
+    skript = p['soubor'].with_suffix('.py')
+    out = []
+    if skript.exists():
+        for m in re.finditer(r'^(B_\w+(?:\s*,\s*B_\w+)*)\s*=\s*("#[^#\n]*(?:#[^#\n]*)*)$',
+                             skript.read_text(encoding='utf-8'), re.M):
+            jmena = re.findall(r'B_\w+', m.group(1))
+            hexy = re.findall(r'"#([0-9a-fA-F]{6})"', m.group(2))
+            if len(jmena) == len(hexy):
+                out += [(j, h.upper(), POPISY_MODELU.get(j, j[2:].lower())) for j, h in zip(jmena, hexy)]
     return out
 
 
@@ -204,6 +219,11 @@ def hlavicka(p):
           '%    uvnitr figure pred \\input -> jen pro tento obrazek']
     for jm, v, popis in barvy_z(t):
         r.append(f'%    {jm:<15}{fmt_barva(v):<24}{popis}')
+    model = barvy_modelu(p)
+    if model:
+        r += [CARA2, f'%  BARVY MODELU  (pevne v PDF; meni se v {j}.py, promenne B_...)']
+        for jm, h, popis in model:
+            r.append(f'%    {jm:<15}{"#" + h:<24}{ascii(popis)}')
     r.append(CARA)
     p['soubor'].write_text('\n'.join(r) + '\n' + t, encoding='utf-8')
 
@@ -258,7 +278,7 @@ UKAZKA = r'''%% Ukazka pouziti obrazku "%(nazev_a)s".
 %(defin)s\begin{tabular}{@{}lll@{}}
 %(tab_barvy)s\end{tabular}
 \endgroup
-\end{document}
+%(tab_model)s\end{document}
 '''
 
 ZMENY = {  # ukazkova zmena barev: prvni dve barvy z tohoto seznamu, ktere obrazek ma
@@ -268,7 +288,7 @@ ZMENY = {  # ukazkova zmena barev: prvni dve barvy z tohoto seznamu, ktere obraz
 
 
 def esc(s):
-    return s.replace('\\', '\\textbackslash ').replace('{', '\\{').replace('}', '\\}').replace('%', '\\%')
+    return s.replace('\\', '\\textbackslash ').replace('{', '\\{').replace('}', '\\}').replace('%', '\\%').replace('_', '\\_')
 
 
 def tt(s):
@@ -297,6 +317,11 @@ def ukazka(p):
         'defin': ''.join(
             (f'\\definecolor{{{jm}}}{{HTML}}{{{v[5:]}}}' if v.startswith('HTML:') else f'\\colorlet{{{jm}}}{{{v}}}') + '%\n'
             for jm, v, _ in bar),
+        'tab_model': '' if not barvy_modelu(p) else (
+            f'\n\\medskip\n\\noindent Barvy modelu (pevné v PDF, mění se v {tt(p["jmeno"] + ".py")}):\n\n\\smallskip\n'
+            '\\begin{tabular}{@{}lll@{}}\n'
+            + ''.join(f'\\fcolorbox[HTML]{{888888}}{{{h}}}{{\\rule{{0pt}}{{2mm}}\\hspace{{7mm}}}} & {tt(jm)} & {popis} \\\\\n'
+                      for jm, h, popis in barvy_modelu(p)) + '\\end{tabular}\n'),
     }
     (p['slozka'] / 'ukazka.tex').write_text(tex, encoding='utf-8')
 
@@ -437,6 +462,11 @@ def vzorky(pal, hx):
         (d / f'{j}.svg').write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="28" height="14">'
             f'<rect x="0.5" y="0.5" width="27" height="13" rx="2" fill="#{h}" stroke="#888"/></svg>\n')
+    for p in polozky():
+        for j, h, _ in barvy_modelu(p):
+            (d / f'{p["jmeno"]}-{j}.svg').write_text(
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="28" height="14">'
+                f'<rect x="0.5" y="0.5" width="27" height="13" rx="2" fill="#{h}" stroke="#888"/></svg>\n')
 
 
 # ---------------------------------------------------------------- README
@@ -445,6 +475,18 @@ def tab_barvy(bar, hx, prefix):
     for j, v, popis in bar:
         r.append(f'| ![]({prefix}dokumentace/barvy/{j}.svg) | `{j}` | `{fmt_md(v)}` | {cz_b(j, popis)} |')
     return '\n'.join(r)
+
+
+def tab_modelu(p, prefix):
+    model = barvy_modelu(p)
+    if not model:
+        return ''
+    r = ['', '### Barvy modelu', '',
+         f'Jsou pevně v PDF, z LaTeXu je změnit nejde. Mění se ve skriptu [`{p["jmeno"]}.py`]({p["jmeno"]}.py), '
+         'který se pak musí spustit znovu (po pushi to udělá GitHub). Na obrázku je odstín ještě upravený světlem.', '',
+         '| | Proměnná | Barva | Význam |', '|---|---|---|---|']
+    r += [f'| ![]({prefix}dokumentace/barvy/{p["jmeno"]}-{j}.svg) | `{j}` | `#{h}` | {popis} |' for j, h, popis in model]
+    return '\n'.join(r) + '\n'
 
 
 def readme_obrazek(p, hx):
@@ -506,7 +548,7 @@ Změna barvy: `\\colorlet{{jméno}}{{barva}}` (nebo `\\definecolor{{jméno}}{{HT
 V preambuli platí pro všechny obrázky sbírky, uvnitř `figure` před `\\input` jen pro jeden obrázek.
 
 {tab_barvy(barvy_z(t), hx, "../../../")}
-'''
+{tab_modelu(p, "../../../")}'''
     (p['slozka'] / 'README.md').write_text(txt, encoding='utf-8')
 
 

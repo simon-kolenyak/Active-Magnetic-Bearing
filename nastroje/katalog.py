@@ -170,3 +170,12 @@ POPISY_VOLEB = {
     'lozTxtRotor': 'text popisku rotoru',
     'lozTxtHridel': 'text popisku hřídele',
 }
+
+# Barvy 3D modelu: promenna ve skriptu .py -> vyznam (hodnoty cte sestav.py primo ze skriptu)
+POPISY_MODELU = {
+    'B_STATOR': 'stator',
+    'B_CIVKA': 'řídicí vinutí',
+    'B_PREDMAG': 'předmagnetizační vinutí',
+    'B_ROTOR': 'rotor',
+    'B_HRIDEL': 'hřídel',
+}
