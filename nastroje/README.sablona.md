@@ -4,6 +4,8 @@ Sbírka {{POCET}} parametrických TikZ obrázků z diplomové práce *Identifika
 Každý obrázek je **jediný `.tex` soubor**, který stačí zkopírovat a vložit přes `\input`. Nic dalšího se instalovat nemusí.
 (Výjimkou je 3D ložisko: to má vedle `.tex` ještě vektorové `.pdf` a kopírují se oba.)
 
+Součástí je i [skript pro MATLAB](#parametry-reluktanční-sítě-matlab), který z rozměrů ložiska spočítá parametry reluktanční sítě.
+
 ## Rychlý start
 
 1. Najděte obrázek v [galerii](#galerie) a stáhněte jeho `.tex` (např. [`usek_konstantni.tex`](obrazky/typ_useky/usek_konstantni/usek_konstantni.tex)).
@@ -71,6 +73,18 @@ Celou paletu s výchozími hodnotami najdete v [`barvy.tex`](barvy.tex) – zkop
 
 {{GALERIE}}
 
+## Parametry reluktanční sítě (MATLAB)
+
+Složka [`getParametersScript`](getParametersScript) obsahuje funkci, která z tabulky rozměrů spočítá efektivní délky
+a průřezy úseků sítě (čísla úseků viz [výseč ložiska](obrazky/lozisko/lozisko_vysec)):
+
+```matlab
+addpath('getParametersScript')
+p = getParameters();      % např. p.P2 = [l_ef, A_ef] zubu v m a m²
+```
+
+Vstupy, výstupy a kontrolní hodnoty popisuje [README skriptu](getParametersScript/README.md).
+
 ## Struktura repozitáře
 
 ```
@@ -79,6 +93,7 @@ Celou paletu s výchozími hodnotami najdete v [`barvy.tex`](barvy.tex) – zkop
 ├── obrazky/
 {{STROM}}
 │   └── <kategorie>/ukazka_<kategorie>.tex   ← mřížka všech obrázků kategorie
+├── getParametersScript/      ← MATLAB: parametry reluktanční sítě z rozměrů
 ├── dokumentace/barvy/        ← vzorky barev pro README
 ├── .github/workflows/obrazky.yml   ← po pushi vše překreslí GitHub
 └── nastroje/
@@ -100,7 +115,7 @@ python3 nastroje/sestav.py --kontrola   # jen ověří, že se vše přeloží
 Nový obrázek: vložte `obrazky/<kategorie>/<jmeno>/<jmeno>.tex` (tělo začíná `\begingroup` a barvami přes
 `\obrBarva{obrJmeno}{výchozí}`, viz existující soubory) a pushněte ho. Obrázek i novou kategorii najde sám;
 hezčí název, popis a měřítka náhledu doplníte řádkem v `nastroje/katalog.py`.
-Hlavičku souboru (komentáře nahoře) i všechna `README.md` skript přepisuje – needitujte je ručně.
+Hlavičku souboru (komentáře nahoře) i `README.md` v kořeni a v `obrazky/` skript přepisuje – needitujte je ručně (kořenové README se mění v `nastroje/README.sablona.md`).
 
 3D model: změňte jeho skript (např. `obrazky/lozisko/lozisko3d/lozisko3d.py`) a pushněte. GitHub ho přepočítá, jen když
 se skript opravdu změnil. Lokálně: `pip install -r nastroje/requirements-3d.txt`, spustit skript a pak `sestav.py`.
