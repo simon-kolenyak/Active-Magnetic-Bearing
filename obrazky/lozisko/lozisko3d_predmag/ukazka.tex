@@ -1,0 +1,60 @@
+% Ukazka pouziti obrazku "Radialni AML ve 3D s predmagnetizacnim vinutim".
+% Prelozte:  pdflatex ukazka.tex   (soubor lozisko3d_predmag.tex musi lezet vedle)
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage[margin=25mm]{geometry}
+
+% --- jedine, co obrazek potrebuje: ---------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+% -------------------------------------------------------------------------
+
+% (volitelne) barvy pro VSECHNY obrazky v dokumentu, napr.:
+% \colorlet{obrTok}{red!75!black}
+
+\begin{document}
+\section*{Radiální AML ve 3D s předmagnetizačním vinutím}
+Stejné ložisko jako \verb|lozisko3d|, navíc s šesti předmagnetizačními cívkami na statorovém jhu a s výřezy po obvodu statoru, ve kterých cívky leží. Rozměry, kamera i barvy modelu se mění v generátoru \verb|lozisko3d_predmag.py|. Kopírujte vždy \verb|.tex| i \verb|.pdf|, \verb|.tex| ručně neupravujte.
+
+\begin{figure}[htbp]
+  \centering
+  \input{lozisko3d_predmag}
+  \caption{Doporučené nastavení (\texttt{\string\sekmeritko} = 1)}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \def\sekmeritko{0.7}% plati jen uvnitr tohoto figure
+  \input{lozisko3d_predmag}
+  \caption{Menší měřítko: \texttt{\textbackslash def\textbackslash sekmeritko\{0.7\}}. Písmo a tloušťky čar zůstávají.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \colorlet{obrCara}{black!70}%
+  \input{lozisko3d_predmag}
+  \caption{Vlastní barvy jen pro tento obrázek (\texttt{\string\colorlet} před \texttt{\string\input}).}
+\end{figure}
+
+\clearpage
+\subsection*{Všechny volby a barvy}
+\begin{tabular}{@{}ll@{}}
+\texttt{\textbackslash def\textbackslash sekmeritko\{1\}} & měřítko geometrie (písmo a tloušťky čar se nemění) \\
+\texttt{\textbackslash def\textbackslash lozPopisky\{1\}} & popisky: 1 = zobrazit, 0 = skrýt \\
+\texttt{\textbackslash def\textbackslash lozTxtStator\{stator\}} & text popisku statoru \\
+\texttt{\textbackslash def\textbackslash lozTxtVinuti\{řídicí vinutí\}} & text popisku vinutí \\
+\texttt{\textbackslash def\textbackslash lozTxtPredmag\{předmag. vinutí\}} & text popisku předmagnetizačního vinutí \\
+\texttt{\textbackslash def\textbackslash lozTxtRotor\{rotor\}} & text popisku rotoru \\
+\texttt{\textbackslash def\textbackslash lozTxtHridel\{hřídel\}} & text popisku hřídele \\
+\end{tabular}
+
+\medskip
+\begingroup % vzorky vychozich barev (stejne definice jako uvnitr obrazku)
+\colorlet{obrCara}{black}%
+\begin{tabular}{@{}lll@{}}
+\fcolorbox{black!40}{obrCara}{\rule{0pt}{2mm}\hspace{7mm}} & \texttt{obrCara} & hlavní čáry a text \\
+\end{tabular}
+\endgroup
+\end{document}
