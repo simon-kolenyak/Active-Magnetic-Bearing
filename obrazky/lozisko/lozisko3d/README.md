@@ -55,3 +55,14 @@ V preambuli platí pro všechny obrázky sbírky, uvnitř `figure` před `\input
 | | Barva | Výchozí | Význam |
 |---|---|---|---|
 | ![](../../../dokumentace/barvy/obrCara.svg) | `obrCara` | `black` | hlavní čáry a text |
+
+### Barvy modelu
+
+Jsou pevně v PDF, z LaTeXu je změnit nejde. Mění se ve skriptu [`lozisko3d.py`](lozisko3d.py), který se pak musí spustit znovu (po pushi to udělá GitHub). Na obrázku je odstín ještě upravený světlem.
+
+| | Proměnná | Barva | Význam |
+|---|---|---|---|
+| ![](../../../dokumentace/barvy/lozisko3d-B_STATOR.svg) | `B_STATOR` | `#C3CFDA` | stator |
+| ![](../../../dokumentace/barvy/lozisko3d-B_CIVKA.svg) | `B_CIVKA` | `#E39A5F` | řídicí vinutí |
+| ![](../../../dokumentace/barvy/lozisko3d-B_ROTOR.svg) | `B_ROTOR` | `#8DBBE0` | rotor |
+| ![](../../../dokumentace/barvy/lozisko3d-B_HRIDEL.svg) | `B_HRIDEL` | `#F7F8F9` | hřídel |
