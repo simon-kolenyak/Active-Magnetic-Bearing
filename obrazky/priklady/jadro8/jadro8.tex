@@ -94,6 +94,8 @@
   \pgfmathsetmacro{\mf}{\sk/(\a+2*\pr)}          % sklon predniho dratu
   \pgfmathsetmacro{\mb}{(\dz-\sk)/(\a+2*\pr)}    % sklon zadniho dratu
   % leva civka zrcadlena svisle (vstup nahore, vystup dole), prava zrcadlena vodorovne
+  % orezove cesty jsou vetsi nez kresba, proto se do rozmeru obrazku nepocitaji
+  \begin{pgfinterruptboundingbox}
   \foreach \sc/\sh/\vy/\vs/\ha/\hb in {1/0/2*\yc/-1/{}/hrot, -1/\W/0/1/hrotz/{}}{
     \begin{scope}[shift={(\sh,\vy)}, xscale=\sc, yscale=\vs]
       % predni draty pres sloupek
@@ -120,6 +122,8 @@
         \draw[drat, rounded corners=\rz, \hb] (0.5,\yn-\dyb) -- (-\pr,\yn) -- (-12.6,\yn);
       \end{scope}
     \end{scope}}
+  \end{pgfinterruptboundingbox}
+  \path (-12.6,\yc) (\W+12.6,\yc);
   % smer proudu (vpredu zleva doprava -> tok ve vnejsich sloupcich nahoru)
   \draw[proud] (-12,\yn) -- (-5,\yn);
   \node[lbl, anchor=south] at (-9,\yn+1.6) {$i_1$};
