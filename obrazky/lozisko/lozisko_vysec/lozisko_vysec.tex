@@ -103,6 +103,8 @@
   \pgfmathsetmacro{\nTL}{180+atan2(\xce,\ycn)-asin((\Rso*\Rso-\xce*\xce-\ycn*\ycn-\Rsd*\Rsd)/(2*\Rsd*veclen(\xce,\ycn)))}
   \pgfmathsetmacro{\nPs}{atan2(\xce-\Rsd*cos(\nTL),\ycn+\Rsd*sin(\nTL))}   % uhlova polosirka vyrezu na Rso
   % ---------- orez na vysec ----------
+  % orezova cesta je vetsi nez kresba, proto se do rozmeru obrazku nepocita
+  \begin{pgfinterruptboundingbox}
   \begin{scope}
   \clip (0,0) -- (90-4*\bet:\Rso+5) arc[start angle=90-4*\bet, end angle=90+4*\bet, radius=\Rso+5] -- cycle;
   % --- obrysy jako makra (stejna geometrie pro vypln i pro jeden spolecny tah) ---
@@ -155,6 +157,8 @@
     \foreach \n in {-3,...,3}{ \vysVysec{90+2*\n*\bet-\bet}{\pht/2}{\Rrot}{\Rin} \vysVysec{90+2*\n*\bet}{\phs/2}{\Rrot}{\Rin} }
     \foreach \n in {-3,...,2}{ \vysVysec{90+(2*\n+1)*\bet}{\pht/2}{\Rrot}{\Rbor} };
   \end{scope}
+  \end{pgfinterruptboundingbox}
+  \path (0,\Rso) ++(0,0.3);% horni okraj obrazku
   % carkovane strany vysece a stred (obe ze stredu ven, aby mely shodny vzor carek)
   \draw[line width=0.62pt, black!67, dash pattern=on 4.5pt off 2.8pt] (0,0) -- (90-4*\bet:\Rso+2.5);
   \draw[line width=0.62pt, black!67, dash pattern=on 4.5pt off 2.8pt] (0,0) -- (90+4*\bet:\Rso+2.5);
